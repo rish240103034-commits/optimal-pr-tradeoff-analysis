@@ -22,6 +22,7 @@ optimal-pr-tradeoff-analysis/
 │   ├── unified_eval.py           # Unified 6-rule benchmark & hero trilemma figure
 │   ├── adaptive_attack.py        # Exact winner-flip cost, deterministic sweeps, & shrink phase transition
 │   ├── extended_research.py      # Prevalence, scaling, CNN epochs, lambda sweep, & tau matrix
+│   ├── deep_research.py          # Real multi-checkpoint attack, dominated paradox, transfer, & estimators
 │   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
 │   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
 │   ├── extract_mteb.py           # Rebuild MTEB CSV from embeddings-benchmark/results (CC0)
@@ -38,11 +39,19 @@ optimal-pr-tradeoff-analysis/
 │   ├── cada_experiments.txt      # CADA-RRE (E1) + synthetic (E2–E4) outputs
 │   ├── cnn_runs.csv              # 18 CNN configs × 10 epochs on CIFAR-10 (cat vs. rest)
 │   ├── cnn_summary.txt           # Epoch-10 analysis and epoch-drift summary
-│   └── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
+│   ├── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
+│   ├── extended_summary.txt      # Full output of extended_research.py
+│   ├── extended_tables.json      # Machine-readable extended results
+│   ├── fig_prevalence_scaling.png# Class prevalence sweep & sample-size scaling
+│   ├── fig_shrink_lambda_sweep.png # Full shrinkage lambda sweep
+│   ├── fig_cnn_epoch_dynamics.png# Per-epoch beta* and winner-flip cost on CNN-CIFAR10
+│   ├── deep_summary.txt          # Full output of deep_research.py
+│   ├── deep_tables.json          # Machine-readable deep research results
+│   └── fig_deep_insights.png     # Dominated paradox, transfer & estimator shootout
 ├── paper/
-│   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 12-page IEEE manuscript (MANIT Bhopal)
-│   ├── paper_full.html           # Full 12-page HTML/KaTeX source
-│   ├── main.tex                  # IEEE conference LaTeX manuscript
+│   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 13-page IEEE manuscript (MANIT Bhopal)
+│   ├── paper_full.html           # Full 13-page HTML/KaTeX source
+│   ├── main.tex                  # Condensed IEEE conference LaTeX manuscript
 │   └── references.bib            # Verified BibTeX references
 ├── docs/
 │   └── paper_strengthening.md    # Formal propositions, proof sketches, tables, & next steps
@@ -84,6 +93,15 @@ Flipping **only the #1 winner** takes far fewer sybil entries than full breakdow
 
 See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal propositions (isometry, single-entry reversal bound, exact breakdown point, shrinkage phase transition), proof sketches, and extended analysis.
 
+### Deep Research Highlights (Multi-Checkpoint Attack, Paradox, Transfer & Estimators)
+
+![Dominated-Entry Paradox, Cross-Generation Transfer, and Estimator Shootout](results/fig_deep_insights.png)
+
+- **Real Honest-Team Multi-Checkpoint Attack (CNN-CIFAR10):** Uploading a model's own 9 earlier training epochs lets **3 real challengers** overtake #1 — including **#4 becoming the new #1** ($\beta^*: 1.018 \to 1.252$, 16 reversals).
+- **Dominated-Entry Paradox:** A single strictly dominated model reverses honest pairs **80.7%** of the time ($n=50$), reverses a Pareto-frontier pair **9.7–11.7%** of the time, and flips the #1 winner **1.0–2.7%** of the time.
+- **Cross-Generation Transfer:** Static frozen $\beta^*$ decays as future models improve ($0.902 \to 0.567$), whereas live bounded shrinkage (`shrink0.6`) beats both frozen $\beta^*$ and $F_1$ across every generation.
+- **Estimator Shootout ($2\times$ sybil flood):** `trimmed10`, `trimmed25`, `log-mean`, and `entry` all blow up past $3 \times 10^{10}$, while `clip-log-mean` (`3.853`), `shrink0.5` (`3.784`), and `shrink0.6` (`2.428`) stay strictly bounded below $\beta = 4$.
+
 ---
 
 ## Setup & Reproduction
@@ -109,7 +127,13 @@ python code/unified_eval.py
 # 6. Reproduce exact winner-flip costs, deterministic sweeps, & shrink(lambda) phase transition
 python code/adaptive_attack.py
 
-# 7. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
+# 7. Reproduce prevalence sweep, scaling, CNN epoch dynamics, lambda sweep, & tau matrix
+python code/extended_research.py
+
+# 8. Reproduce real multi-checkpoint attack, dominated paradox, transfer, & estimator shootout
+python code/deep_research.py
+
+# 9. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
 pip install torch
 python code/train_cnn_grid.py --epochs 10 --max_configs 54 --save_preds results/preds.npz
 python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz

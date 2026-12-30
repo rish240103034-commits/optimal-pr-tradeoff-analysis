@@ -674,12 +674,62 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
   <div class="caption"><strong>Fig. 6.</strong> Full shrinkage sweep across $\lambda \in [0,1]$. (a) Optimality $\Omega$ on four real leaderboards; CNN-CIFAR10, Sprint, and SemEval15 retain $\Omega &gt; 0.90$ across the bounded region $\lambda \in [0.5, 0.7]$. (b) Synthetic binormal ($n=40$, 120 trials) single-entry reversal probability drops steeply for $\lambda &gt; 0.7$ while mean optimality stays above $94\%$.</div>
 </div>
 
+<h3>E. Real Multi-Checkpoint Attacks, Dominated-Entry Paradox &amp; Estimator Shootout</h3>
+<p>To test whether strategic manipulation requires synthetic or malicious dummy data at all, we evaluate a <strong>100% honest-team multi-checkpoint attack</strong> on the real CNN-CIFAR10 leaderboard (epoch 10, $n=18$, $\beta^* = 1.018$, winner #1 <code>d4_w32_lr0.005_pw1.0</code>). Each real non-winning model simply uploads its <em>own</em> 9 earlier training epochs as extra submissions—no fake data, no corrupted outputs. Table IX shows that <strong>3 distinct real challengers overtake the #1 winner</strong>:</p>
+
+<div class="table-wide">
+  <div class="table-title">Table IX. Real Honest-Team Multi-Checkpoint Attack on CNN-CIFAR10 (Epoch 10, Adding Each Model’s Own Epochs 1–9)</div>
+  <table>
+    <thead>
+      <tr><th>Orig. Rank</th><th>Model (<code>run_id</code>)</th><th>Added Epochs</th><th>New $\beta^*$</th><th>Reversals</th><th>New Rank</th><th>Beats #1?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>#2</td><td><code>d4_w16_lr0.001_pw1.0</code></td><td>9</td><td>0.641</td><td>12</td><td>#2</td><td><strong>Yes</strong></td></tr>
+      <tr><td>#3</td><td><code>d4_w16_lr0.001_pw3.0</code></td><td>9</td><td>1.121</td><td>10</td><td>#6</td><td>No</td></tr>
+      <tr><td>#4</td><td><code>d4_w32_lr0.005_pw9.0</code></td><td>9</td><td>1.252</td><td>16</td><td><strong>#1 (New Winner!)</strong></td><td><strong>Yes</strong></td></tr>
+      <tr><td>#6</td><td><code>d3_w16_lr0.005_pw9.0</code></td><td>9</td><td>1.284</td><td>18</td><td>#4</td><td>No</td></tr>
+      <tr><td>#7</td><td><code>d4_w16_lr0.001_pw9.0</code></td><td>9</td><td>1.301</td><td>20</td><td>#2</td><td><strong>Yes</strong></td></tr>
+      <tr><td>#10</td><td><code>d2_w8_lr0.005_pw3.0</code></td><td>9</td><td><strong>0.455</strong></td><td><strong>27</strong></td><td>#7</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Remarkably, <strong>#4 (<code>d4_w32_lr0.005_pw9.0</code>) becomes the new #1 winner</strong> simply by uploading its own earlier checkpoints, shifting $\beta^*$ from $1.018$ to $1.252$ and causing 16 pairwise reversals. Even #10 drags $\beta^*$ down to $0.455$ and triggers <strong>27 pairwise reversals</strong>.</p>
+
+<div class="figure-wide">
+  <img src="../results/fig_deep_insights.png" alt="Dominated-Entry Paradox, Cross-Generation Transfer, and Estimator Shootout">
+  <div class="caption"><strong>Fig. 7.</strong> Deep empirical phenomena. (a) <strong>Dominated-entry paradox:</strong> adding a single strictly dominated model reverses honest pairs up to 80.7% of the time and flips Pareto-frontier pairs ~10–12% of the time. (b) <strong>Cross-generation transfer:</strong> a static frozen $\beta^*$ decays as future models improve ($d = 1.8 \to 3.4$), whereas live bounded shrinkage (<code>shrink0.6</code>) consistently outperforms both frozen $\beta^*$ and fixed $F_1$. (c) <strong>Estimator shootout ($2\times$ sybil flood, MTEB Sprint):</strong> trimming (10%, 25%) and <code>log-mean</code> fail catastrophically ($&gt;10^{10}$), while <code>clip-log-mean</code>, <code>shrink0.5</code>, and <code>shrink0.6</code> stay strictly bounded below $\beta = 4$.</div>
+</div>
+
+<p><strong>Dominated-Entry Paradox (Non-Monotonicity).</strong> Fig. 7a quantifies a violation of independence of irrelevant alternatives: adding a <em>single strictly dominated, inferior model</em> reverses honest pairs <strong>52.7%</strong> ($n=15$), <strong>66.0%</strong> ($n=25$), and <strong>80.7%</strong> ($n=50$) of the time—and reverses a pair <em>on the Pareto frontier</em> <strong>10.4% / 11.7% / 9.7%</strong> of the time, flipping the #1 winner 2.7% / 2.0% / 1.0% of the time. A model that cannot possibly win can still decide who wins.</p>
+
+<p><strong>Cross-Generation Transfer &amp; Robust Estimator Shootout.</strong> Fig. 7b reveals an important nuance for our governance recommendation: when future model skill shifts dramatically ($d: 1.8 \to 3.4$), a static <code>frozen (Gen 1)</code> $\beta^*$ loses optimality ($0.902 \to 0.567$), whereas live bounded shrinkage (<code>shrink0.6</code>) beats <em>both</em> <code>frozen</code> and <code>F1</code> at every generation ($0.923, 0.967, 0.928, 0.841, 0.752$). On real CNN-CIFAR10, freezing at epoch 2 ($\beta = 0.812$) transfers remarkably well to epoch 10 ($\Omega = 0.967$, $\tau = 0.948$), whereas freezing at epoch 1 ($\beta = 0.477$) loses accuracy ($\Omega = 0.795$, $\tau = 0.673$). Finally, Table X compares classical robust estimators under $2\times$ sybil flooding on MTEB Sprint: naive trimming (<code>trimmed10</code>, <code>trimmed25</code>), <code>log-mean</code>, and <code>entry</code> all blow up past $3 \times 10^{10}$, while <code>clip-log-mean</code> ($3.85$, clean $\Omega = 0.993$) and <code>shrink0.6</code> ($2.43$, clean $\Omega = 0.959$) remain rock-solid.</p>
+
+<div class="table-col">
+  <div class="table-title">Table X. Robust Estimator Shootout (MTEB Sprint, $2\times$ Sybil Flood)</div>
+  <table>
+    <thead>
+      <tr><th>Estimator</th><th>Clean $\beta^*$</th><th>Clean $\Omega$</th><th>$2\times$-Flood $\beta^*$</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>plain</code></td><td>0.851</td><td>1.000</td><td>$4.21 \times 10^{10}$</td></tr>
+      <tr><td><code>trimmed10</code></td><td>0.851</td><td>1.000</td><td>$4.21 \times 10^{10}$</td></tr>
+      <tr><td><code>trimmed25</code></td><td>0.851</td><td>1.000</td><td>$4.21 \times 10^{10}$</td></tr>
+      <tr><td><code>log-mean</code></td><td>0.856</td><td>0.995</td><td>$2.41 \times 10^{11}$</td></tr>
+      <tr><td><code>entry</code></td><td>0.694</td><td>0.893</td><td>$3.36 \times 10^{10}$</td></tr>
+      <tr><td><code>clip-log-mean</code></td><td>0.861</td><td><strong>0.993</strong></td><td><strong>3.853</strong></td></tr>
+      <tr><td><code>shrink0.5</code></td><td>0.911</td><td>0.968</td><td><strong>3.784</strong></td></tr>
+      <tr><td><code>shrink0.6</code></td><td>0.926</td><td>0.959</td><td><strong>2.428</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
 <h2>VII. Practical Benchmark Governance Protocol</h2>
 <p>Based on our theoretical and empirical results, we recommend the following four-step governance protocol for organizers of precision–recall leaderboards:</p>
 <ol>
   <li><strong>Pre-Register a Frozen Reference Pool (Primary Defense):</strong> Before opening a competition, curate a diverse, fixed pool of baseline models spanning the relevant precision–recall regime. Compute $\beta^*$ <em>once</em> on this pool, publish it transparently, and freeze it for all future submissions. This guarantees <strong>$0\%$ reversal rate</strong>, <strong>$0\%$ sybil attack surface</strong>, and $\approx 95\%$ optimality (Table VI).</li>
   <li><strong>Enforce Submission Quotas &amp; Per-Team Deduplication:</strong> Never allow multiple checkpoints or operating thresholds of the same model to cast independent votes in $\beta^*$ estimation.</li>
-  <li><strong>Use Bounded Shrinkage ($\lambda &gt; 1/2$) When Updating:</strong> If a benchmark periodically recalibrates $\beta^*$ (e.g., annually), apply <code>shrink(λ)</code> with $\lambda \in [0.6, 0.8]$ and a domain-informed prior (Prop. 4, Fig. 6). Avoid $\lambda &lt; 0.5$ (unbounded) and avoid naive <code>pareto</code> filtering (recall collapse and threshold-sweep vulnerability).</li>
+  <li><strong>Freeze Within a Generation, Recalibrate With Bounded Shrinkage ($\lambda &gt; 1/2$):</strong> Freeze $\beta^*$ on a pre-registered reference pool during an active benchmark cycle ($0\%$ reversal, $0\%$ attack surface, $\Omega \approx 0.95$). Across major capability jumps (where static frozen values decay; Fig. 7b), recalibrate periodically using <code>shrink(λ)</code> with $\lambda \in [0.6, 0.7]$ or <code>clip-log-mean</code>—never <code>trimmed</code>, <code>log-mean</code>, or $\lambda &lt; 0.5$ (all unbounded; Table X).</li>
   <li><strong>Always Audit with $k_{\mathrm{flip}}$ and Paired Bootstraps:</strong> Report the top-challenger swap threshold $\theta_{wc}^{1/2}$, exact $k_{\mathrm{flip}}$, and a paired test-image bootstrap CI for $\beta^*$ alongside any leaderboard claiming an “optimal” metric.</li>
 </ol>
 

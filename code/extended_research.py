@@ -274,8 +274,8 @@ def main():
             rs_.append(reversals(P, a, b) > 0)
         lam_res["syn_opt"].append(float(np.mean(os_)))
         lam_res["syn_rev"].append(float(np.mean(rs_)))
-        say(f"   lam={l:.1f} | syn_opt={np.mean(os_):.3f} | syn_rev={np.mean(rs_):.3f} | Sprint5x_beta={lam_res['sprint_flood_5x'][-1]:.2f} | "
-            f"CADA_opt={lam_res['real_opt']['CADA-RRE'][-len(lams)+lams.index(l)]:.3f}")
+        say(f"   lam={l:.1f} | syn_opt={np.mean(os_):.3f} | syn_rev={np.mean(rs_):.3f} | Sprint5x_beta={lam_res['sprint_flood_5x'][lams.index(l)]:.2f} | "
+            f"CADA_opt={lam_res['real_opt']['CADA-RRE'][lams.index(l)]:.3f}")
     out_json["lambda_sweep"] = lam_res
 
     # --- E. Top-10 Challenger Flip Spectrum ---

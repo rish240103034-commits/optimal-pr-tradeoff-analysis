@@ -1,6 +1,6 @@
 dataset,n,m,k_bd,bd_pct,k_flip,flip_pct,challenger_rank,direction,beta_star,beta_threshold,verified
 CADA-RRE,15,43,3,16.67,2,11.76,7,low,0.4264,0.3015,True
-CNN-CIFAR10 (ep10),18,122,6,25.00,1,5.26,3,low,1.0177,0.7692,True
+CNN-CIFAR10 (ep10),54,1109,18,25.00,6,10.00,6,high,0.9533,1.3724,True
 MTEB Sprint,282,7935,27,8.74,3,1.05,2,high,0.8510,0.9242,True
 MTEB SemEval15,262,7173,27,9.34,17,6.09,2,high,1.3508,2.6308,True
 MTEB URLCorpus,279,12147,41,12.81,-1,NA,-1,none,1.0311,NA,False

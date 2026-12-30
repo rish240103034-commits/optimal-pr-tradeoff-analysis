@@ -37,7 +37,7 @@ optimal-pr-tradeoff-analysis/
 │   ├── unified_table.csv         # Cross-leaderboard rule comparison table
 │   ├── unified_summary.txt       # Full output of unified_eval.py
 │   ├── cada_experiments.txt      # CADA-RRE (E1) + synthetic (E2–E4) outputs
-│   ├── cnn_runs.csv              # 18 CNN configs × 10 epochs on CIFAR-10 (cat vs. rest)
+│   ├── cnn_runs.csv              # 54 CNN configs × 10 epochs on CIFAR-10 (cat vs. rest, RTX 2050)
 │   ├── cnn_summary.txt           # Epoch-10 analysis and epoch-drift summary
 │   ├── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
 │   ├── extended_summary.txt      # Full output of extended_research.py
@@ -69,7 +69,7 @@ optimal-pr-tradeoff-analysis/
 | Leaderboard | $n$ | Conflict $p$ | Breakdown `plain` ($k$, %) | Limit $1-\frac{1}{\sqrt{1+p}}$ | Breakdown `entry` ($k$, %) | `plain` $\beta^*$ ($\Omega$) | `pareto` $\beta^*$ ($\Omega$) | `shrink0.5` $\beta^*$ ($\Omega$) | `F1` ($\Omega$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **CADA-RRE** | 15 | 0.41 | 3 (**16.7%**) | 15.8% | 5 (25.0%) | 0.426 (0.988) | 0.302 (0.709) | 0.603 (0.826) | 1.000 (0.663) |
-| **CNN-CIFAR10 (ep10)** | 18 | 0.80 | 6 (**25.0%**) | 25.4% | 7 (28.0%) | 1.018 (1.000) | 1.260 (0.861) | 1.012 (0.992) | 1.000 (0.992) |
+| **CNN-CIFAR10 (ep10)** | 54 | 0.77 | 18 (**25.0%**) | 24.9% | 21 (28.0%) | 0.953 (1.000) | 1.533 (0.800) | 0.979 (0.992) | 1.000 (0.982) |
 | **MTEB Sprint** | 282 | 0.20 | 27 (**8.7%**) | 8.7% | 63 (18.3%) | 0.851 (1.000) | 0.813 (0.977) | 0.911 (0.967) | 1.000 (0.921) |
 | **MTEB SemEval15** | 262 | 0.21 | 27 (**9.3%**) | 9.1% | 61 (18.9%) | 1.351 (1.000) | 4.415 (0.571) | 1.190 (0.937) | 1.000 (0.851) |
 | **MTEB URLCorpus** | 279 | 0.31 | 41 (**12.8%**) | 12.7% | 71 (20.3%) | 1.031 (1.000) | 5.659 (0.525) | 1.018 (0.993) | 1.000 (0.983) |

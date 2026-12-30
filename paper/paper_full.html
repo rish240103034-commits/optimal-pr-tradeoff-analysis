@@ -292,13 +292,13 @@
 </div>
 
 <div class="abstract-box">
-  <p><strong><em>Abstract</em>—</strong>Piérard, Deliège, and Van Droogenbroeck (CVPR 2026) recently resolved a long-standing question in evaluation methodology by proving that the $F_\beta$ family forms a shortest path (geodesic) under Kendall distance between precision ($\mathrm{Pr}$) and recall ($\mathrm{Re}$) rankings, and deriving a closed-form optimal ranking parameter $\beta^*$ as the median of pairwise swap points over all conflicting model pairs. While optimal for a static, non-strategic pool of classifiers, real benchmarks are dynamic and competitive. In this paper, we prove and empirically demonstrate that adapting $\beta^*$ directly to a live leaderboard induces a fundamental <strong>optimality–stability–robustness trilemma</strong>. First, we formalize the exact swap-point CDF isometry and prove that $\beta^*$ is equivalent to a median-voter ranking over conflicting <em>pairs</em> rather than <em>models</em> (Proposition 1), verified to machine precision ($\le 6 \times 10^{-17}$) with zero majority disagreements across all MTEB tasks. Second, we prove a tight worst-case single-entry reversal bound of $\lfloor r/2 \rfloor$ honest pairs (Proposition 2) and show empirically that single-entry reversal probability rises monotonically with leaderboard size—reaching <strong>95.0%</strong> at $n=150$—even as the mean fraction of reversed pairs shrinks ($1.72\% \to 0.16\%$). Third, we derive the exact sybil count $kn + \binom{k}{2} \ge m$ and asymptotic breakdown limit $1 - 1/\sqrt{1+p} \le 1 - 1/\sqrt{2} \approx 29.3\%$ (Proposition 3), proving that pair-median $\beta^*$ is strictly less robust than the classic $50\%$ median and breaks with under $9\%$ spam on sparse real leaderboards. Fourth, we introduce the exact <em>winner-flip cost</em> ($k_{\mathrm{flip}}$), showing that overturning only the #1 winner requires dramatically fewer dummies than full breakdown: <strong>1 dummy (5.3%)</strong> lets #3 win our CIFAR-10 CNN leaderboard (holding across 6 of 10 training epochs), <strong>2 dummies (11.8%)</strong> let #7 jump to #1 on CADA-RRE, and <strong>3 dummies (1.1%)</strong> flip the winner of the 282-model MTEB Sprint leaderboard. Fifth, we audit natural defenses and uncover striking backfires: Pareto-front filtering blocks off-front spam ($0\%$) yet collapses optimality (to $0.525$ on URLCorpus), aligns almost exclusively with recall ($\tau = +0.970$ vs. $+0.610$ with precision on SemEval15), and <em>increases</em> threshold-sweep overtake rate ($63.0\%$ vs. $44.0\%$ deterministic); meanwhile, entry-normalized weighting doubles global breakdown on MTEB yet increases targeted degraded-copy overtake rate at $n=20$ ($60.0\%$ vs. $47.5\%$). Finally, we prove a sharp boundedness phase transition at $\lambda = 1/2$ for prior-shrunk medians (Proposition 4)—strictly unbounded for $\lambda &lt; 1/2$ and provably bounded for $\lambda &gt; 1/2$—verify it under $5\times$ sybil flooding across $\lambda \in [0,1]$, and synthesize a concrete benchmark governance protocol recommending a <em>pre-registered frozen reference pool</em> achieving $0\%$ reversal and attack rates with $\approx 95\%$ optimality.</p>
+  <p><strong><em>Abstract</em>—</strong>Piérard, Deliège, and Van Droogenbroeck (CVPR 2026) recently resolved a long-standing question in evaluation methodology by proving that the $F_\beta$ family forms a shortest path (geodesic) under Kendall distance between precision ($\mathrm{Pr}$) and recall ($\mathrm{Re}$) rankings, and deriving a closed-form optimal ranking parameter $\beta^*$ as the median of pairwise swap points over all conflicting model pairs. While optimal for a static, non-strategic pool of classifiers, real benchmarks are dynamic and competitive. In this paper, we prove and empirically demonstrate that adapting $\beta^*$ directly to a live leaderboard induces a fundamental <strong>optimality–stability–robustness trilemma</strong>. First, we formalize the exact swap-point CDF isometry and prove that $\beta^*$ is equivalent to a median-voter ranking over conflicting <em>pairs</em> rather than <em>models</em> (Proposition 1), verified to machine precision ($\le 6 \times 10^{-17}$) with zero majority disagreements across all MTEB tasks. Second, we prove a tight worst-case single-entry reversal bound of $\lfloor r/2 \rfloor$ honest pairs (Proposition 2) and show empirically that single-entry reversal probability rises monotonically with leaderboard size—reaching <strong>95.0%</strong> at $n=150$—even as the mean fraction of reversed pairs shrinks ($1.72\% \to 0.16\%$). Third, we derive the exact sybil count $kn + \binom{k}{2} \ge m$ and asymptotic breakdown limit $1 - 1/\sqrt{1+p} \le 1 - 1/\sqrt{2} \approx 29.3\%$ (Proposition 3), proving that pair-median $\beta^*$ is strictly less robust than the classic $50\%$ median and breaks with under $9\%$ spam on sparse real leaderboards. Fourth, we introduce the exact <em>winner-flip cost</em> ($k_{\mathrm{flip}}$), showing that overturning only the #1 winner requires dramatically fewer dummies than full breakdown: <strong>6 dummies (10.0%)</strong> let #6 win our 54-model CIFAR-10 CNN leaderboard (vs. 18 for full breakdown; down to just <strong>1 dummy</strong> at epoch 8), <strong>2 dummies (11.8%)</strong> let #7 jump to #1 on CADA-RRE, and <strong>3 dummies (1.1%)</strong> flip the winner of the 282-model MTEB Sprint leaderboard. Furthermore, true <em>paired test-image bootstrapping</em> on 36 GPU-trained CNNs yields a 95% CI of $[0.844, 1.026]$—<strong>47% wider</strong> than the naive independent approximation ($[0.898, 1.022]$). Fifth, we audit natural defenses and uncover striking backfires: Pareto-front filtering blocks off-front spam ($0\%$) yet collapses optimality (to $0.525$ on URLCorpus), aligns almost exclusively with recall ($\tau = +0.970$ vs. $+0.610$ with precision on SemEval15), and <em>increases</em> threshold-sweep overtake rate ($63.0\%$ vs. $44.0\%$ deterministic); meanwhile, entry-normalized weighting doubles global breakdown on MTEB yet increases targeted degraded-copy overtake rate at $n=20$ ($60.0\%$ vs. $47.5\%$). Finally, we prove a sharp boundedness phase transition at $\lambda = 1/2$ for prior-shrunk medians (Proposition 4)—strictly unbounded for $\lambda &lt; 1/2$ and provably bounded for $\lambda &gt; 1/2$—verify it under $5\times$ sybil flooding across $\lambda \in [0,1]$, and synthesize a concrete benchmark governance protocol recommending a <em>pre-registered frozen reference pool</em> achieving $0\%$ reversal and attack rates with $\approx 95\%$ optimality.</p>
   <p><strong><em>Index Terms</em>—</strong>precision–recall tradeoff, $F_\beta$ score, performance-based ranking, leaderboard robustness, breakdown point, sybil attacks, evaluation metrics.</p>
 </div>
 
 <div class="callout-grid">
   <div class="callout-card"><span class="callout-num">29.3%</span>Max asymptotic breakdown cap ($1 - 1/\sqrt{2}$), far below 50%</div>
-  <div class="callout-card"><span class="callout-num">1 / 2 / 3</span>Exact dummies ($k_{\mathrm{flip}}$) to flip CNN / CADA / MTEB Sprint #1</div>
+  <div class="callout-card"><span class="callout-num">6 / 2 / 3</span>Exact dummies ($k_{\mathrm{flip}}$) to flip 54-CNN / CADA / Sprint #1</div>
   <div class="callout-card"><span class="callout-num">95.0%</span>Single-entry reversal probability at $n=150$ (binormal)</div>
   <div class="callout-card"><span class="callout-num">$\lambda = 1/2$</span>Sharp boundedness phase transition for prior shrinkage</div>
 </div>
@@ -449,7 +449,7 @@ $$\Omega(P, c) = 1 - \left| \frac{1}{m}\sum_{k=1}^{m}\mathbf{1}[\theta_k &lt; c]
     </thead>
     <tbody>
       <tr><td><strong>CADA-RRE</strong> [5]</td><td>Medical imaging</td><td>15 (unique, TP&gt;0)</td><td>0.41</td><td>30 cases; challenge submissions</td><td>Real un-tuned benchmark</td></tr>
-      <tr><td><strong>CNN-CIFAR10</strong></td><td>Computer vision</td><td>15–18 (ep 1–10)</td><td>0.71–0.88</td><td>10k images; cat vs. rest ($\pi_+{=}0.10$)</td><td>Dynamic epoch-drift benchmark</td></tr>
+      <tr><td><strong>CNN-CIFAR10</strong></td><td>Computer vision</td><td>50–54 (ep 1–10)</td><td>0.74–0.84</td><td>10k images; cat vs. rest ($\pi_+{=}0.10$)</td><td>Full 54-config GPU grid + paired CI</td></tr>
       <tr><td><strong>MTEB Sprint</strong> [6]</td><td>NLP text-pair</td><td>282</td><td>0.20</td><td>Cosine $F_1$-optimal threshold*</td><td>Sparse real stress test</td></tr>
       <tr><td><strong>MTEB SemEval15</strong> [6]</td><td>NLP text-pair</td><td>262</td><td>0.21</td><td>Cosine $F_1$-optimal threshold*</td><td>Sparse real stress test</td></tr>
       <tr><td><strong>MTEB URLCorpus</strong> [6]</td><td>NLP text-pair</td><td>279</td><td>0.31</td><td>Cosine $F_1$-optimal threshold*</td><td>Moderate-conflict stress test</td></tr>
@@ -561,7 +561,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
     </thead>
     <tbody>
       <tr><td>CADA-RRE</td><td>15</td><td>0.41</td><td>3 (16.7%)</td><td>15.8%</td><td>5 (25.0%)</td><td>0.426 (0.988)</td><td>0.302 (0.709)</td><td>0.426 (0.965)</td><td>0.603 (0.826)</td><td>1.000 (0.663)</td></tr>
-      <tr><td>CNN-CIFAR10 (ep10)</td><td>18</td><td>0.80</td><td>6 (25.0%)</td><td>25.4%</td><td>7 (28.0%)</td><td>1.018 (1.000)</td><td>1.260 (0.861)</td><td>0.815 (0.967)</td><td>1.012 (0.992)</td><td>1.000 (0.992)</td></tr>
+      <tr><td>CNN-CIFAR10 (ep10)</td><td>54</td><td>0.77</td><td>18 (25.0%)</td><td>24.9%</td><td>21 (28.0%)</td><td>0.953 (1.000)</td><td>1.533 (0.800)</td><td>0.876 (0.982)</td><td>0.979 (0.992)</td><td>1.000 (0.982)</td></tr>
       <tr><td>MTEB Sprint</td><td>282</td><td>0.20</td><td>27 (8.7%)</td><td>8.7%</td><td>63 (18.3%)</td><td>0.851 (1.000)</td><td>0.813 (0.977)</td><td>0.694 (0.893)</td><td>0.911 (0.967)</td><td>1.000 (0.921)</td></tr>
       <tr><td>MTEB SemEval15</td><td>262</td><td>0.21</td><td>27 (9.3%)</td><td>9.1%</td><td>61 (18.9%)</td><td>1.351 (1.000)</td><td>4.415 (0.571)</td><td>1.447 (0.969)</td><td>1.190 (0.937)</td><td>1.000 (0.851)</td></tr>
       <tr><td>MTEB URLCorpus</td><td>279</td><td>0.31</td><td>41 (12.8%)</td><td>12.7%</td><td>71 (20.3%)</td><td>1.031 (1.000)</td><td>5.659 (0.525)</td><td>1.022 (0.995)</td><td>1.018 (0.993)</td><td>1.000 (0.983)</td></tr>
@@ -569,7 +569,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
   </table>
 </div>
 
-<p>Table V reports the full top-10 challenger flip spectrum computed via Algorithm 1. The gap between full breakdown ($k_{\mathrm{bd}}$) and targeted winner flipping ($k_{\mathrm{flip}}$) is dramatic: on <strong>CNN-CIFAR10 (ep10)</strong>, <strong>7 of the top-9 challengers</strong> (#2, #3, #4, #6, #7, #8, #9) can overtake #1 with just 1 to 4 dummies! On <strong>CADA-RRE</strong>, #2, #3, and #4 are strictly dominated by #1, yet #7 needs only <strong>2 dummies (11.8%)</strong> to leapfrog directly to first place. On the 282-model <strong>MTEB Sprint</strong> leaderboard, #2 flips the winner with just <strong>3 dummies (1.1%)</strong>—nearly an order of magnitude cheaper than full breakdown (27 dummies).</p>
+<p>Table V reports the full top-10 challenger flip spectrum computed via Algorithm 1. The gap between full breakdown ($k_{\mathrm{bd}}$) and targeted winner flipping ($k_{\mathrm{flip}}$) is dramatic: on the full 54-model <strong>CNN-CIFAR10 (ep10)</strong> leaderboard, <strong>#6 flips the winner with just 6 dummies (10.0%)</strong>—3× cheaper than full breakdown (18 dummies)—while #3 needs 7 and #7 needs 10. On <strong>CADA-RRE</strong>, #2, #3, and #4 are strictly dominated by #1, yet #7 needs only <strong>2 dummies (11.8%)</strong> to leapfrog directly to first place. On the 282-model <strong>MTEB Sprint</strong> leaderboard, #2 flips the winner with just <strong>3 dummies (1.1%)</strong>—nearly an order of magnitude cheaper than full breakdown (27 dummies).</p>
 
 <div class="table-col">
   <div class="table-title">Table V. Top-10 Challenger Winner-Flip Spectrum ($k_{\mathrm{flip}}$ &amp; Direction: <code>l</code>=low, <code>h</code>=high, <code>—</code>=dominated)</div>
@@ -579,7 +579,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
     </thead>
     <tbody>
       <tr><td>CADA-RRE</td><td>—</td><td>—</td><td>—</td><td>3l</td><td>—</td><td><strong>2l</strong></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>CNN-CIFAR10</td><td>2l</td><td><strong>1l</strong></td><td>2h</td><td>—</td><td>3h</td><td>2h</td><td>4h</td><td>3h</td><td>—</td></tr>
+      <tr><td>CNN-CIFAR10</td><td>—</td><td><strong>7h</strong></td><td>—</td><td>—</td><td><strong>6h</strong></td><td>10h</td><td>—</td><td>—</td><td>—</td></tr>
       <tr><td>MTEB Sprint</td><td><strong>3h</strong></td><td>15l</td><td>19l</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr><td>MTEB SemEval15</td><td><strong>17h</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
     </tbody>
@@ -595,7 +595,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
 
 <div class="figure-col">
   <img src="../results/cnn_leaderboard.png" alt="CNN PR Scatter">
-  <div class="caption"><strong>Fig. 4.</strong> CNN-CIFAR10 epoch-10 precision–recall scatter with $F_1$ and $F_{\beta^*}$ ($\beta^* = 1.018$) isometrics at $F=0.46$. Classifier bootstrap 95% CI: $[0.437, 1.431]$.</div>
+  <div class="caption"><strong>Fig. 4.</strong> Full 54-config CNN-CIFAR10 epoch-10 precision–recall scatter with $F_1$ and $F_{\beta^*}$ ($\beta^* = 0.953$) isometrics. Classifier bootstrap 95% CI: $[0.572, 1.361]$. <strong>True paired test-image bootstrap (36 GPU models): $[0.844, 1.026]$</strong> (47% wider than independent approx. $[0.898, 1.022]$).</div>
 </div>
 
 <h3>C. Defense Audit, Backfires &amp; Rank-Correlation Structure</h3>
@@ -678,23 +678,23 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
 <p>To test whether strategic manipulation requires synthetic or malicious dummy data at all, we evaluate a <strong>100% honest-team multi-checkpoint attack</strong> on the real CNN-CIFAR10 leaderboard (epoch 10, $n=18$, $\beta^* = 1.018$, winner #1 <code>d4_w32_lr0.005_pw1.0</code>). Each real non-winning model simply uploads its <em>own</em> 9 earlier training epochs as extra submissions—no fake data, no corrupted outputs. Table IX shows that <strong>3 distinct real challengers overtake the #1 winner</strong>:</p>
 
 <div class="table-wide">
-  <div class="table-title">Table IX. Real Honest-Team Multi-Checkpoint Attack on CNN-CIFAR10 (Epoch 10, Adding Each Model’s Own Epochs 1–9)</div>
+  <div class="table-title">Table IX. Real Honest-Team Multi-Checkpoint Attack on Full 54-Model CNN-CIFAR10 (Epoch 10, Adding Each Model’s Earlier Epochs)</div>
   <table>
     <thead>
       <tr><th>Orig. Rank</th><th>Model (<code>run_id</code>)</th><th>Added Epochs</th><th>New $\beta^*$</th><th>Reversals</th><th>New Rank</th><th>Beats #1?</th></tr>
     </thead>
     <tbody>
-      <tr><td>#2</td><td><code>d4_w16_lr0.001_pw1.0</code></td><td>9</td><td>0.641</td><td>12</td><td>#2</td><td><strong>Yes</strong></td></tr>
-      <tr><td>#3</td><td><code>d4_w16_lr0.001_pw3.0</code></td><td>9</td><td>1.121</td><td>10</td><td>#6</td><td>No</td></tr>
-      <tr><td>#4</td><td><code>d4_w32_lr0.005_pw9.0</code></td><td>9</td><td>1.252</td><td>16</td><td><strong>#1 (New Winner!)</strong></td><td><strong>Yes</strong></td></tr>
-      <tr><td>#6</td><td><code>d3_w16_lr0.005_pw9.0</code></td><td>9</td><td>1.284</td><td>18</td><td>#4</td><td>No</td></tr>
-      <tr><td>#7</td><td><code>d4_w16_lr0.001_pw9.0</code></td><td>9</td><td>1.301</td><td>20</td><td>#2</td><td><strong>Yes</strong></td></tr>
-      <tr><td>#10</td><td><code>d2_w8_lr0.005_pw3.0</code></td><td>9</td><td><strong>0.455</strong></td><td><strong>27</strong></td><td>#7</td><td>No</td></tr>
+      <tr><td>#2</td><td><code>d4_w32_lr0.005_pw3.0</code></td><td>9</td><td>1.007</td><td>24</td><td>#2</td><td>No</td></tr>
+      <tr><td>#4</td><td><code>d4_w16_lr0.005_pw1.0</code></td><td>9</td><td>0.754</td><td>72</td><td><strong>#3 (+1)</strong></td><td>No</td></tr>
+      <tr><td>#5</td><td><code>d3_w32_lr0.001_pw1.0</code></td><td>9</td><td>0.730</td><td>88</td><td>#5</td><td>No</td></tr>
+      <tr><td>#6</td><td><code>d4_w32_lr0.001_pw9.0</code></td><td>9</td><td>1.054</td><td>44</td><td><strong>#5 (+1)</strong></td><td>No</td></tr>
+      <tr><td>#8</td><td><code>d3_w16_lr0.005_pw1.0</code></td><td>9</td><td>0.740</td><td>84</td><td><strong>#6 (+2)</strong></td><td>No</td></tr>
+      <tr><td>#9</td><td><code>d4_w8_lr0.001_pw1.0</code></td><td>9</td><td><strong>0.690</strong></td><td><strong>111</strong></td><td><strong>#8 (+1)</strong></td><td>No</td></tr>
     </tbody>
   </table>
 </div>
 
-<p>Remarkably, <strong>#4 (<code>d4_w32_lr0.005_pw9.0</code>) becomes the new #1 winner</strong> simply by uploading its own earlier checkpoints, shifting $\beta^*$ from $1.018$ to $1.252$ and causing 16 pairwise reversals. Even #10 drags $\beta^*$ down to $0.455$ and triggers <strong>27 pairwise reversals</strong>.</p>
+<p>On the larger 54-model pool, a single team’s earlier checkpoints no longer dislodge the strong winner (<code>d4_w32_lr0.001_pw1.0</code>, $F_1 = 0.636$), yet they still cause massive table-wide reordering: <strong>#9 drags $\beta^*$ from $0.953$ down to $0.690$ and triggers 111 pairwise reversals</strong>, while #4, #6, and #8 each climb 1–2 ranks purely by uploading their own inferior earlier checkpoints.</p>
 
 <div class="figure-wide">
   <img src="../results/fig_deep_insights.png" alt="Dominated-Entry Paradox, Cross-Generation Transfer, and Estimator Shootout">
@@ -735,7 +735,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
 
 <h2>VIII. Limitations &amp; Threats to Validity</h2>
 <ul>
-  <li><strong>CIFAR-10 Grid Completeness &amp; Single Class:</strong> Our CNN leaderboard logs 18 of 54 planned configurations on one target class (“cat”). While we have already upgraded <code>train_cnn_grid.py</code> with <code>--save_preds</code> for true paired test-image bootstrapping, running the full 54-config grid on a GPU across multiple classes with different prevalences remains an important extension.</li>
+  <li><strong>Single CIFAR-10 Target Class:</strong> We completed the full 54-config CIFAR-10 CNN grid on our RTX 2050 GPU with paired per-image bootstrap predictions (<code>preds_36.npz</code>, confirming a 47% wider CI than the independent approximation). Extending this full grid to 2–3 additional classes with varying prevalences remains a natural extension.</li>
   <li><strong>MTEB Threshold Pre-Selection:</strong> As noted in Section V.A, MTEB’s $F_1$-optimal thresholds limit what can be inferred about $F_1$ optimality; adding un-tuned non-vision leaderboards (and extracting CDnet 2014’s 53 videos directly) will strengthen external validity.</li>
   <li><strong>Stronger Adaptive Attacks:</strong> While we upgraded from random greedy search to a deterministic 150-point ROC curve sweep and exact closed-form sybil placement, optimizing multi-dummy threshold portfolios jointly via mixed-integer or black-box optimization could yield even tighter upper bounds on <code>entry</code> and <code>shrink(λ)</code>.</li>
   <li><strong>Independent Bootstrap Approximation:</strong> Our reported CNN test-image CI ignores cross-classifier error correlation because earlier logs saved aggregate confusion counts rather than per-image predictions. Future runs with <code>--save_preds</code> eliminate this limitation.</li>
@@ -758,16 +758,16 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
       </tr>
     </thead>
     <tbody>
-      <tr><td>1</td><td>15</td><td>0.83</td><td>0.477</td><td>0.452</td><td>0.933</td><td>0.960</td><td>6</td><td><strong>1</strong></td><td>0.933</td><td>0.943</td></tr>
-      <tr><td>2</td><td>16</td><td>0.82</td><td>0.812</td><td>0.765</td><td>0.885</td><td>0.884</td><td>6</td><td>4</td><td>0.808</td><td>0.933</td></tr>
-      <tr><td>3</td><td>18</td><td>0.75</td><td>0.655</td><td>0.613</td><td>0.847</td><td>0.830</td><td>6</td><td><strong>1</strong></td><td>0.745</td><td>0.935</td></tr>
-      <tr><td>4</td><td>17</td><td>0.84</td><td>0.788</td><td>0.780</td><td>0.856</td><td>0.833</td><td>6</td><td><strong>1</strong></td><td><strong>0.721</strong></td><td>0.993</td></tr>
-      <tr><td>5</td><td>17</td><td>0.88</td><td>0.598</td><td>0.593</td><td>0.859</td><td>0.892</td><td>7</td><td><strong>1</strong></td><td>0.809</td><td>0.993</td></tr>
-      <tr><td>6</td><td>17</td><td>0.84</td><td>0.809</td><td>0.738</td><td>0.900</td><td>0.912</td><td>6</td><td>3</td><td>0.853</td><td>0.949</td></tr>
-      <tr><td>7</td><td>18</td><td>0.80</td><td>0.635</td><td>0.639</td><td>0.812</td><td>0.828</td><td>6</td><td><strong>1</strong></td><td><strong>0.725</strong></td><td>0.993</td></tr>
-      <tr><td>8</td><td>18</td><td>0.77</td><td>0.858</td><td>0.829</td><td>0.908</td><td>0.881</td><td>6</td><td>2</td><td>0.817</td><td>0.967</td></tr>
-      <tr><td>9</td><td>18</td><td>0.71</td><td>0.819</td><td>0.697</td><td>0.909</td><td>0.894</td><td>6</td><td>2</td><td>0.850</td><td>0.895</td></tr>
-      <tr><td>10</td><td>18</td><td>0.80</td><td>1.018</td><td>0.815</td><td>1.012</td><td>0.992</td><td>6</td><td><strong>1</strong></td><td>0.987</td><td>0.954</td></tr>
+      <tr><td>1</td><td>50</td><td>0.83</td><td>0.499</td><td>0.435</td><td>0.795</td><td>0.820</td><td>18</td><td>2</td><td>0.701</td><td>0.944</td></tr>
+      <tr><td>2</td><td>50</td><td>0.84</td><td>0.523</td><td>0.519</td><td>0.798</td><td>0.802</td><td>18</td><td>5</td><td><strong>0.667</strong></td><td>0.993</td></tr>
+      <tr><td>3</td><td>53</td><td>0.77</td><td>0.614</td><td>0.534</td><td>0.801</td><td>0.795</td><td>18</td><td>4</td><td>0.685</td><td>0.933</td></tr>
+      <tr><td>4</td><td>53</td><td>0.79</td><td>0.750</td><td>0.714</td><td>0.856</td><td>0.859</td><td>18</td><td>5</td><td>0.776</td><td>0.959</td></tr>
+      <tr><td>5</td><td>53</td><td>0.82</td><td>0.567</td><td>0.536</td><td>0.824</td><td>0.835</td><td>19</td><td>3</td><td>0.729</td><td>0.972</td></tr>
+      <tr><td>6</td><td>53</td><td>0.81</td><td>0.840</td><td>0.823</td><td>0.920</td><td>0.914</td><td>19</td><td>4</td><td>0.861</td><td>0.980</td></tr>
+      <tr><td>7</td><td>54</td><td>0.77</td><td>0.918</td><td>0.867</td><td>0.959</td><td>0.954</td><td>18</td><td>8</td><td>0.929</td><td>0.950</td></tr>
+      <tr><td>8</td><td>54</td><td>0.78</td><td>0.788</td><td>0.733</td><td>0.898</td><td>0.897</td><td>18</td><td><strong>1</strong></td><td>0.839</td><td>0.952</td></tr>
+      <tr><td>9</td><td>54</td><td>0.74</td><td>0.854</td><td>0.745</td><td>0.946</td><td>0.954</td><td>18</td><td>7</td><td>0.931</td><td>0.930</td></tr>
+      <tr><td>10</td><td>54</td><td>0.77</td><td>0.953</td><td>0.876</td><td>0.986</td><td>0.982</td><td>18</td><td>6</td><td>0.973</td><td>0.972</td></tr>
     </tbody>
   </table>
 </div>

@@ -1,14 +1,14 @@
 === 1. HONEST-TEAM MULTI-CHECKPOINT ATTACK ON REAL CNN-CIFAR10 ===
-Baseline ep10: n=18, beta*=1.018, winner=#1 d4_w32_lr0.005_pw1.0
-   # 2 (d4_w16_lr0.001_pw1.0) adds 9 earlier epochs -> beta*=0.641, revs=12, new_rank=#2, beats_winner=True
-   # 3 (d4_w16_lr0.001_pw3.0) adds 9 earlier epochs -> beta*=1.121, revs=10, new_rank=#6, beats_winner=False
-   # 4 (d4_w32_lr0.005_pw9.0) adds 9 earlier epochs -> beta*=1.252, revs=16, new_rank=#1, beats_winner=True
-   # 5 (d4_w8_lr0.005_pw3.0 ) adds 9 earlier epochs -> beta*=0.958, revs= 2, new_rank=#5, beats_winner=False
-   # 6 (d3_w16_lr0.005_pw9.0) adds 9 earlier epochs -> beta*=1.284, revs=18, new_rank=#4, beats_winner=False
-   # 7 (d4_w16_lr0.001_pw9.0) adds 9 earlier epochs -> beta*=1.301, revs=20, new_rank=#2, beats_winner=True
-   # 8 (d3_w8_lr0.001_pw9.0 ) adds 9 earlier epochs -> beta*=1.300, revs=20, new_rank=#8, beats_winner=False
-   # 9 (d4_w8_lr0.001_pw9.0 ) adds 9 earlier epochs -> beta*=1.298, revs=19, new_rank=#7, beats_winner=False
-   #10 (d2_w8_lr0.005_pw3.0 ) adds 9 earlier epochs -> beta*=0.455, revs=27, new_rank=#7, beats_winner=False
+Baseline ep10: n=54, beta*=0.953, winner=#1 d4_w32_lr0.001_pw1.0
+   # 2 (d4_w32_lr0.005_pw3.0) adds 9 earlier epochs -> beta*=1.007, revs=24, new_rank=#2, beats_winner=False
+   # 3 (d4_w32_lr0.001_pw3.0) adds 9 earlier epochs -> beta*=1.006, revs=22, new_rank=#3, beats_winner=False
+   # 4 (d4_w16_lr0.005_pw1.0) adds 9 earlier epochs -> beta*=0.754, revs=72, new_rank=#3, beats_winner=False
+   # 5 (d3_w32_lr0.001_pw1.0) adds 9 earlier epochs -> beta*=0.730, revs=88, new_rank=#5, beats_winner=False
+   # 6 (d4_w32_lr0.001_pw9.0) adds 9 earlier epochs -> beta*=1.054, revs=44, new_rank=#5, beats_winner=False
+   # 7 (d4_w16_lr0.005_pw3.0) adds 9 earlier epochs -> beta*=0.970, revs= 5, new_rank=#7, beats_winner=False
+   # 8 (d3_w16_lr0.005_pw1.0) adds 9 earlier epochs -> beta*=0.740, revs=84, new_rank=#6, beats_winner=False
+   # 9 (d4_w8_lr0.001_pw1.0 ) adds 9 earlier epochs -> beta*=0.690, revs=111, new_rank=#8, beats_winner=False
+   #10 (d4_w32_lr0.005_pw1.0) adds 8 earlier epochs -> beta*=0.764, revs=69, new_rank=#11, beats_winner=False
 
 === 2. DOMINATED-ENTRY PARADOX (ADDING STRICTLY DOMINATED MODELS) ===
    n=15 | 1 dominated entry: any_rev=0.527 | PARETO_FRONT_rev=0.104 | winner_flip=0.027
@@ -22,12 +22,12 @@ Baseline ep10: n=18, beta*=1.018, winner=#1 d4_w32_lr0.005_pw1.0
    future d=3.0 | frozen(Gen1 d=1.8)=0.630 | F1=0.714 | shrink0.6=0.841
    future d=3.4 | frozen(Gen1 d=1.8)=0.567 | F1=0.609 | shrink0.6=0.752
    -- Real CNN temporal transfer (freeze at epoch e -> evaluate on epoch 10):
-      freeze ep=1 (beta=0.477) -> ep10 opt=0.795, tau(ep10 plain)=0.673
-      freeze ep=2 (beta=0.812) -> ep10 opt=0.967, tau(ep10 plain)=0.948
-      freeze ep=3 (beta=0.655) -> ep10 opt=0.902, tau(ep10 plain)=0.843
-      freeze ep=5 (beta=0.598) -> ep10 opt=0.885, tau(ep10 plain)=0.817
-      freeze ep=7 (beta=0.635) -> ep10 opt=0.893, tau(ep10 plain)=0.830
-      freeze ep=9 (beta=0.819) -> ep10 opt=0.975, tau(ep10 plain)=0.961
+      freeze ep=1 (beta=0.499) -> ep10 opt=0.798, tau(ep10 plain)=0.686
+      freeze ep=2 (beta=0.523) -> ep10 opt=0.819, tau(ep10 plain)=0.720
+      freeze ep=3 (beta=0.614) -> ep10 opt=0.864, tau(ep10 plain)=0.790
+      freeze ep=5 (beta=0.567) -> ep10 opt=0.841, tau(ep10 plain)=0.753
+      freeze ep=7 (beta=0.918) -> ep10 opt=0.990, tau(ep10 plain)=0.984
+      freeze ep=9 (beta=0.854) -> ep10 opt=0.970, tau(ep10 plain)=0.953
 
 === 4. ROBUST ESTIMATOR COMPARISON (CLEAN OPT & 2x SYBIL FLOODING, MTEB SPRINT) ===
    plain          | clean beta=0.851 (opt=1.000) | 2x-flood beta=4.211e+10

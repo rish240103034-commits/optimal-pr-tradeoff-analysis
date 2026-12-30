@@ -1,8 +1,8 @@
 === 1. REAL LEADERBOARDS: OPTIMALITY & BREAKDOWN ===
 CADA-RRE             | n= 15 p=0.41 | bd_plain= 3 (16.7%, lim 15.8%, sim=3) | bd_entry=5 (25.0%)
    plain: beta=0.426 (opt=0.988) | pareto: beta=0.302 (opt=0.709) | entry: beta=0.426 (opt=0.965) | shrink0.3: beta=0.508 (opt=0.895) | shrink0.5: beta=0.603 (opt=0.826) | F1: beta=1.000 (opt=0.663)
-CNN-CIFAR10 (ep10)   | n= 18 p=0.80 | bd_plain= 6 (25.0%, lim 25.4%, sim=6) | bd_entry=7 (28.0%)
-   plain: beta=1.018 (opt=1.000) | pareto: beta=1.260 (opt=0.861) | entry: beta=0.815 (opt=0.967) | shrink0.3: beta=1.012 (opt=0.992) | shrink0.5: beta=1.012 (opt=0.992) | F1: beta=1.000 (opt=0.992)
+CNN-CIFAR10 (ep10)   | n= 54 p=0.77 | bd_plain=18 (25.0%, lim 24.9%, sim=18) | bd_entry=21 (28.0%)
+   plain: beta=0.953 (opt=1.000) | pareto: beta=1.533 (opt=0.800) | entry: beta=0.876 (opt=0.982) | shrink0.3: beta=0.969 (opt=0.995) | shrink0.5: beta=0.979 (opt=0.992) | F1: beta=1.000 (opt=0.982)
 MTEB Sprint          | n=282 p=0.20 | bd_plain=27 (8.7%, lim 8.7%, sim=27) | bd_entry=63 (18.3%)
    plain: beta=0.851 (opt=1.000) | pareto: beta=0.813 (opt=0.977) | entry: beta=0.694 (opt=0.893) | shrink0.3: beta=0.885 (opt=0.981) | shrink0.5: beta=0.911 (opt=0.967) | F1: beta=1.000 (opt=0.921)
 MTEB SemEval15       | n=262 p=0.21 | bd_plain=27 (9.3%, lim 9.1%, sim=27) | bd_entry=61 (18.9%)
@@ -10,27 +10,27 @@ MTEB SemEval15       | n=262 p=0.21 | bd_plain=27 (9.3%, lim 9.1%, sim=27) | bd_
 MTEB URLCorpus       | n=279 p=0.31 | bd_plain=41 (12.8%, lim 12.7%, sim=41) | bd_entry=71 (20.3%)
    plain: beta=1.031 (opt=1.000) | pareto: beta=5.659 (opt=0.525) | entry: beta=1.022 (opt=0.995) | shrink0.3: beta=1.024 (opt=0.996) | shrink0.5: beta=1.018 (opt=0.993) | F1: beta=1.000 (opt=0.983)
 
-=== 2. OPTIMALITY vs STABILITY (BINORMAL, 1 NEW ENTRY, 600 TRIALS) ===
+=== 2. OPTIMALITY vs STABILITY (BINORMAL, 1 NEW ENTRY, 300 TRIALS) ===
 -- n=20 (plain bound violations: 0)
-   plain        | opt=0.998 (p5=0.995) | rev_prob=0.727 | mean_rev_frac=0.0110
-   pareto       | opt=0.816 (p5=0.601) | rev_prob=0.205 | mean_rev_frac=0.0177
-   entry        | opt=0.968 (p5=0.915) | rev_prob=0.612 | mean_rev_frac=0.0102
-   shrink0.3    | opt=0.982 (p5=0.955) | rev_prob=0.558 | mean_rev_frac=0.0072
-   shrink0.5    | opt=0.968 (p5=0.917) | rev_prob=0.545 | mean_rev_frac=0.0057
-   F1           | opt=0.916 (p5=0.793) | rev_prob=0.000 | mean_rev_frac=0.0000
-   frozen-half  | opt=0.908 (p5=0.773) | rev_prob=0.000 | mean_rev_frac=0.0000
+   plain        | opt=0.998 (p5=0.995) | rev_prob=0.740 | mean_rev_frac=0.0112
+   pareto       | opt=0.813 (p5=0.601) | rev_prob=0.197 | mean_rev_frac=0.0166
+   entry        | opt=0.967 (p5=0.910) | rev_prob=0.587 | mean_rev_frac=0.0100
+   shrink0.3    | opt=0.983 (p5=0.957) | rev_prob=0.543 | mean_rev_frac=0.0073
+   shrink0.5    | opt=0.968 (p5=0.917) | rev_prob=0.547 | mean_rev_frac=0.0059
+   F1           | opt=0.918 (p5=0.787) | rev_prob=0.000 | mean_rev_frac=0.0000
+   frozen-half  | opt=0.908 (p5=0.770) | rev_prob=0.000 | mean_rev_frac=0.0000
 -- n=50 (plain bound violations: 0)
-   plain        | opt=1.000 (p5=0.999) | rev_prob=0.895 | mean_rev_frac=0.0045
-   pareto       | opt=0.820 (p5=0.598) | rev_prob=0.113 | mean_rev_frac=0.0055
-   entry        | opt=0.981 (p5=0.954) | rev_prob=0.807 | mean_rev_frac=0.0041
-   shrink0.3    | opt=0.988 (p5=0.972) | rev_prob=0.805 | mean_rev_frac=0.0033
-   shrink0.5    | opt=0.978 (p5=0.949) | rev_prob=0.750 | mean_rev_frac=0.0025
-   F1           | opt=0.944 (p5=0.867) | rev_prob=0.000 | mean_rev_frac=0.0000
-   frozen-half  | opt=0.943 (p5=0.862) | rev_prob=0.000 | mean_rev_frac=0.0000
+   plain        | opt=1.000 (p5=0.999) | rev_prob=0.877 | mean_rev_frac=0.0046
+   pareto       | opt=0.804 (p5=0.607) | rev_prob=0.140 | mean_rev_frac=0.0085
+   entry        | opt=0.980 (p5=0.951) | rev_prob=0.783 | mean_rev_frac=0.0043
+   shrink0.3    | opt=0.989 (p5=0.973) | rev_prob=0.780 | mean_rev_frac=0.0033
+   shrink0.5    | opt=0.980 (p5=0.952) | rev_prob=0.753 | mean_rev_frac=0.0026
+   F1           | opt=0.948 (p5=0.876) | rev_prob=0.000 | mean_rev_frac=0.0000
+   frozen-half  | opt=0.946 (p5=0.872) | rev_prob=0.000 | mean_rev_frac=0.0000
 
-=== 3. RUNNER-UP ATTACK (n=20, k<=5 DUMMIES, 200 TRIALS, 300 CANDIDATES) ===
-   plain      | degraded=0.530 | thresholds=0.445
-   pareto     | degraded=0.000 | thresholds=0.685
-   entry      | degraded=0.615 | thresholds=0.440
-   shrink0.5  | degraded=0.320 | thresholds=0.365
+=== 3. RUNNER-UP ATTACK (n=20, k<=5 DUMMIES, 120 TRIALS, 120 CANDIDATES) ===
+   plain      | degraded=0.475 | thresholds=0.508
+   pareto     | degraded=0.000 | thresholds=0.617
+   entry      | degraded=0.600 | thresholds=0.400
+   shrink0.5  | degraded=0.275 | thresholds=0.367
    F1         | degraded=0.000 | thresholds=0.000 (fixed metric)

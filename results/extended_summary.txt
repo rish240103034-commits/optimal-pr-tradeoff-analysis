@@ -1,0 +1,53 @@
+=== A. CLASS PREVALENCE SWEEP (n=40, 80 TRIALS) ===
+-- S3: pi=0.05: b*=3.52, F1o=0.59, p=0.25 | pi=0.10: b*=2.33, F1o=0.67, p=0.26 | pi=0.20: b*=1.59, F1o=0.79, p=0.24 | pi=0.30: b*=1.19, F1o=0.91, p=0.25 | pi=0.50: b*=0.80, F1o=0.89, p=0.25 | pi=0.70: b*=0.53, F1o=0.72, p=0.24 | pi=0.80: b*=0.38, F1o=0.63, p=0.25 | pi=0.90: b*=0.26, F1o=0.57, p=0.25
+-- S5: pi=0.05: b*=0.80, F1o=0.89, p=0.26 | pi=0.10: b*=0.78, F1o=0.88, p=0.30 | pi=0.20: b*=0.80, F1o=0.88, p=0.32 | pi=0.30: b*=0.83, F1o=0.90, p=0.35 | pi=0.50: b*=0.88, F1o=0.92, p=0.41 | pi=0.70: b*=0.93, F1o=0.95, p=0.44 | pi=0.80: b*=0.95, F1o=0.96, p=0.46 | pi=0.90: b*=0.98, F1o=0.96, p=0.48
+-- binormal: pi=0.05: b*=2.16, F1o=0.65, p=0.66 | pi=0.10: b*=1.45, F1o=0.80, p=0.67 | pi=0.20: b*=0.97, F1o=0.93, p=0.66 | pi=0.30: b*=0.75, F1o=0.84, p=0.67 | pi=0.50: b*=0.49, F1o=0.67, p=0.66 | pi=0.70: b*=0.33, F1o=0.57, p=0.67 | pi=0.80: b*=0.25, F1o=0.54, p=0.67 | pi=0.90: b*=0.17, F1o=0.52, p=0.66
+
+=== B. SAMPLE-SIZE SCALING (BINORMAL, 1 NEW ENTRY, 200 TRIALS) ===
+   n= 10 | rev_prob=0.430 | mean_rev_frac=0.01722 | win_flip=0.075
+   n= 20 | rev_prob=0.700 | mean_rev_frac=0.01039 | win_flip=0.025
+   n= 35 | rev_prob=0.800 | mean_rev_frac=0.00600 | win_flip=0.040
+   n= 50 | rev_prob=0.880 | mean_rev_frac=0.00429 | win_flip=0.005
+   n= 75 | rev_prob=0.905 | mean_rev_frac=0.00297 | win_flip=0.005
+   n=100 | rev_prob=0.945 | mean_rev_frac=0.00206 | win_flip=0.000
+   n=150 | rev_prob=0.950 | mean_rev_frac=0.00160 | win_flip=0.010
+
+=== C. CNN-CIFAR10 PER-EPOCH DYNAMICS (EPOCHS 1..10) ===
+   ep= 1 | n=15 p=0.83 | b*=0.477 en=0.452 sh6=0.933 | F1o=0.960 | k_bd=6 k_flip=1 | tau(F1)=0.933 tau(en)=0.943
+   ep= 2 | n=16 p=0.82 | b*=0.812 en=0.765 sh6=0.885 | F1o=0.884 | k_bd=6 k_flip=4 | tau(F1)=0.808 tau(en)=0.933
+   ep= 3 | n=18 p=0.75 | b*=0.655 en=0.613 sh6=0.847 | F1o=0.830 | k_bd=6 k_flip=1 | tau(F1)=0.745 tau(en)=0.935
+   ep= 4 | n=17 p=0.84 | b*=0.788 en=0.780 sh6=0.856 | F1o=0.833 | k_bd=6 k_flip=1 | tau(F1)=0.721 tau(en)=0.993
+   ep= 5 | n=17 p=0.88 | b*=0.598 en=0.593 sh6=0.859 | F1o=0.892 | k_bd=7 k_flip=1 | tau(F1)=0.809 tau(en)=0.993
+   ep= 6 | n=17 p=0.84 | b*=0.809 en=0.738 sh6=0.900 | F1o=0.912 | k_bd=6 k_flip=3 | tau(F1)=0.853 tau(en)=0.949
+   ep= 7 | n=18 p=0.80 | b*=0.635 en=0.639 sh6=0.812 | F1o=0.828 | k_bd=6 k_flip=1 | tau(F1)=0.725 tau(en)=0.993
+   ep= 8 | n=18 p=0.77 | b*=0.858 en=0.829 sh6=0.908 | F1o=0.881 | k_bd=6 k_flip=2 | tau(F1)=0.817 tau(en)=0.967
+   ep= 9 | n=18 p=0.71 | b*=0.819 en=0.697 sh6=0.909 | F1o=0.894 | k_bd=6 k_flip=2 | tau(F1)=0.850 tau(en)=0.895
+   ep=10 | n=18 p=0.80 | b*=1.018 en=0.815 sh6=1.012 | F1o=0.992 | k_bd=6 k_flip=1 | tau(F1)=0.987 tau(en)=0.954
+
+=== D. FULL SHRINKAGE LAMBDA SWEEP ===
+   lam=0.0 | syn_opt=1.000 | syn_rev=0.833 | Sprint5x_beta=1.00 | CADA_opt=0.988
+   lam=0.1 | syn_opt=0.996 | syn_rev=0.742 | Sprint5x_beta=1.00 | CADA_opt=0.988
+   lam=0.2 | syn_opt=0.992 | syn_rev=0.725 | Sprint5x_beta=1.00 | CADA_opt=0.942
+   lam=0.3 | syn_opt=0.988 | syn_rev=0.750 | Sprint5x_beta=1.00 | CADA_opt=0.895
+   lam=0.4 | syn_opt=0.982 | syn_rev=0.683 | Sprint5x_beta=1.00 | CADA_opt=0.872
+   lam=0.5 | syn_opt=0.977 | syn_rev=0.700 | Sprint5x_beta=1.00 | CADA_opt=0.826
+   lam=0.6 | syn_opt=0.972 | syn_rev=0.600 | Sprint5x_beta=1.00 | CADA_opt=0.802
+   lam=0.7 | syn_opt=0.965 | syn_rev=0.633 | Sprint5x_beta=1.00 | CADA_opt=0.756
+   lam=0.8 | syn_opt=0.958 | syn_rev=0.425 | Sprint5x_beta=1.00 | CADA_opt=0.709
+   lam=0.9 | syn_opt=0.950 | syn_rev=0.208 | Sprint5x_beta=1.00 | CADA_opt=0.686
+   lam=1.0 | syn_opt=0.942 | syn_rev=0.000 | Sprint5x_beta=1.00 | CADA_opt=0.663
+
+=== E. TOP-10 CHALLENGER WINNER-FLIP SPECTRUM ===
+   CADA-RRE       : #2:dom, #3:dom, #4:dom, #5:3l, #6:dom, #7:2l, #8:dom, #9:dom, #10:dom
+   CNN-CIFAR10    : #2:2l, #3:1l, #4:2h, #5:dom, #6:3h, #7:2h, #8:4h, #9:3h, #10:dom
+   MTEB Sprint    : #2:3h, #3:15l, #4:19l, #5:dom, #6:dom, #7:dom, #8:dom, #9:dom, #10:dom
+   MTEB SemEval15 : #2:17h, #3:dom, #4:dom, #5:dom, #6:dom, #7:dom, #8:dom, #9:dom, #10:dom
+
+=== F. KENDALL-TAU RANK CORRELATION MATRIX (MTEB SemEval15) ===
+   Pr        : +1.000  +0.580  +0.853  +0.790  +0.610  +0.777  +0.823
+   Re        : +0.580  +1.000  +0.727  +0.790  +0.970  +0.803  +0.757
+   F1        : +0.853  +0.727  +1.000  +0.937  +0.757  +0.924  +0.970
+   plain     : +0.790  +0.790  +0.937  +1.000  +0.820  +0.987  +0.967
+   pareto    : +0.610  +0.970  +0.757  +0.820  +1.000  +0.833  +0.787
+   entry     : +0.777  +0.803  +0.924  +0.987  +0.833  +1.000  +0.954
+   shrink0.6 : +0.823  +0.757  +0.970  +0.967  +0.787  +0.954  +1.000

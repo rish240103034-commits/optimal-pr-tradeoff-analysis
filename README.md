@@ -21,6 +21,7 @@ optimal-pr-tradeoff-analysis/
 │   ├── experiments.py            # CADA-RRE reproduction + E1–E4 synthetic experiments
 │   ├── unified_eval.py           # Unified 6-rule benchmark & hero trilemma figure
 │   ├── adaptive_attack.py        # Exact winner-flip cost, deterministic sweeps, & shrink phase transition
+│   ├── extended_research.py      # Prevalence, scaling, CNN epochs, lambda sweep, & tau matrix
 │   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
 │   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
 │   ├── extract_mteb.py           # Rebuild MTEB CSV from embeddings-benchmark/results (CC0)
@@ -39,7 +40,9 @@ optimal-pr-tradeoff-analysis/
 │   ├── cnn_summary.txt           # Epoch-10 analysis and epoch-drift summary
 │   └── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
 ├── paper/
-│   ├── main.tex                  # Submission-ready IEEE conference LaTeX manuscript (MANIT Bhopal)
+│   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 12-page IEEE manuscript (MANIT Bhopal)
+│   ├── paper_full.html           # Full 12-page HTML/KaTeX source
+│   ├── main.tex                  # IEEE conference LaTeX manuscript
 │   └── references.bib            # Verified BibTeX references
 ├── docs/
 │   └── paper_strengthening.md    # Formal propositions, proof sketches, tables, & next steps

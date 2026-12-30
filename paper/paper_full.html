@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Optimality–Stability–Robustness Trilemma of Data-Dependent Optimal Precision–Recall Rankings</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page {
+    size: letter;
+    margin: 0.62in 0.56in 0.64in 0.56in;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      color: #444;
+    }
+    @top-left {
+      content: "MANIT BHOPAL RESEARCH MANUSCRIPT — 2026";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 7pt;
+      color: #666;
+      letter-spacing: 0.4pt;
+    }
+    @top-right {
+      content: "OPTIMALITY–STABILITY–ROBUSTNESS OF OPTIMAL PR RANKINGS";
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 7pt;
+      color: #666;
+      letter-spacing: 0.3pt;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+    font-size: 9.4pt;
+    line-height: 1.29;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .title-block {
+    text-align: center;
+    margin-bottom: 13pt;
+    border-bottom: 0.9pt solid #222;
+    padding-bottom: 10pt;
+  }
+  h1.title {
+    font-size: 18pt;
+    font-weight: bold;
+    line-height: 1.18;
+    margin: 0 0 8pt 0;
+    color: #000;
+  }
+  .subtitle {
+    font-size: 10pt;
+    font-style: italic;
+    color: #333;
+    margin: 0 0 8pt 0;
+  }
+  .author-name {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 0;
+  }
+  .author-affil {
+    font-size: 9pt;
+    color: #222;
+    margin: 2.5pt 0 0 0;
+  }
+  .author-affil a { color: #1a4d8f; text-decoration: none; }
+  .abstract-box {
+    font-size: 8.95pt;
+    line-height: 1.26;
+    margin: 0 0 11pt 0;
+    padding: 8pt 12pt;
+    background: #f6f8fb;
+    border-left: 3pt solid #1a4d8f;
+    border-top: 0.4pt solid #dce3ec;
+    border-right: 0.4pt solid #dce3ec;
+    border-bottom: 0.4pt solid #dce3ec;
+  }
+  .abstract-box p { margin: 0 0 5pt 0; }
+  .abstract-box p:last-child { margin-bottom: 0; }
+  .columns {
+    column-count: 2;
+    column-gap: 0.24in;
+    column-fill: balance;
+  }
+  h2 {
+    font-size: 10.4pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.35pt;
+    text-align: center;
+    margin: 12pt 0 5pt 0;
+    padding-bottom: 2pt;
+    border-bottom: 0.6pt solid #888;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 9pt 0 3pt 0;
+    break-after: avoid;
+  }
+  h4 {
+    font-size: 9pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-after: avoid;
+  }
+  p { margin: 0 0 5.5pt 0; }
+  ul, ol {
+    margin: 2.5pt 0 6pt 0;
+    padding-left: 15pt;
+  }
+  li { margin-bottom: 3pt; }
+  .prop {
+    margin: 7pt 0 3pt 0;
+    padding: 5.5pt 7.5pt;
+    background: #f8fafc;
+    border: 0.5pt solid #cbd5e1;
+    border-left: 2.5pt solid #1a4d8f;
+    break-inside: avoid;
+    font-size: 9pt;
+    line-height: 1.26;
+  }
+  .prop-title { font-weight: bold; font-style: italic; color: #0f2d52; }
+  .proof {
+    margin: 2.5pt 0 6.5pt 0;
+    font-size: 8.85pt;
+    line-height: 1.25;
+    color: #1f2937;
+  }
+  .proof-label { font-style: italic; font-weight: bold; color: #000; }
+  .qed { float: right; font-size: 9pt; }
+  .alg-box {
+    margin: 7pt 0;
+    padding: 6pt 8pt;
+    background: #fcfcfd;
+    border-top: 1.2pt solid #111;
+    border-bottom: 1.2pt solid #111;
+    font-size: 8.4pt;
+    line-height: 1.26;
+    break-inside: avoid;
+  }
+  .alg-title {
+    font-weight: bold;
+    border-bottom: 0.6pt solid #666;
+    padding-bottom: 2.5pt;
+    margin-bottom: 4pt;
+    font-size: 8.6pt;
+  }
+  .alg-box pre {
+    margin: 0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.0pt;
+    white-space: pre-wrap;
+    line-height: 1.28;
+  }
+  .figure-wide {
+    column-span: all;
+    margin: 9pt 0 10pt 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .figure-wide img {
+    width: 97%;
+    max-width: 100%;
+    height: auto;
+    border: 0.4pt solid #dcdcdc;
+  }
+  .figure-col {
+    margin: 7pt 0 8pt 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .figure-col img {
+    width: 100%;
+    height: auto;
+    border: 0.4pt solid #dcdcdc;
+  }
+  .caption {
+    font-size: 8.1pt;
+    line-height: 1.2;
+    text-align: left;
+    margin-top: 3pt;
+    color: #222;
+  }
+  .caption strong { color: #000; }
+  .table-wide {
+    column-span: all;
+    margin: 8pt 0 9pt 0;
+    break-inside: avoid;
+  }
+  .table-col {
+    margin: 7pt 0 8pt 0;
+    break-inside: avoid;
+  }
+  .table-title {
+    font-size: 8.2pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 3.5pt;
+    letter-spacing: 0.25pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+    line-height: 1.22;
+  }
+  th, td {
+    padding: 3pt 4pt;
+    border-bottom: 0.4pt solid #d8d8d8;
+    text-align: center;
+  }
+  th:first-child, td:first-child { text-align: left; }
+  thead th {
+    border-top: 1.1pt solid #111;
+    border-bottom: 0.8pt solid #111;
+    font-weight: bold;
+    background: #f2f5f9;
+  }
+  tbody tr:last-child td { border-bottom: 1.1pt solid #111; }
+  .note-box {
+    margin: 6pt 0;
+    padding: 5pt 7pt;
+    background: #fffbeb;
+    border-left: 2.2pt solid #d97706;
+    font-size: 8.5pt;
+    line-height: 1.23;
+    break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8pt;
+    background: #f3f4f6;
+    padding: 0 2pt;
+    border-radius: 2pt;
+  }
+  .katex-display { margin: 4.5pt 0 !important; font-size: 9pt; }
+  .refs { font-size: 8.1pt; line-height: 1.24; padding-left: 16pt; }
+  .refs li { margin-bottom: 3.5pt; text-align: left; }
+  .badge-line {
+    font-size: 8pt;
+    color: #444;
+    margin-top: 3.5pt;
+  }
+  .callout-grid {
+    display: flex;
+    gap: 8pt;
+    margin: 6pt 0 9pt 0;
+    column-span: all;
+  }
+  .callout-card {
+    flex: 1;
+    padding: 6pt 8pt;
+    background: #f8fafc;
+    border: 0.5pt solid #cbd5e1;
+    border-top: 2pt solid #1a4d8f;
+    text-align: center;
+    font-size: 8.2pt;
+  }
+  .callout-num {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1a4d8f;
+    display: block;
+    margin-bottom: 1.5pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1 class="title">The Optimality–Stability–Robustness Trilemma of<br>Data-Dependent Optimal Precision–Recall Rankings</h1>
+  <p class="subtitle">Theory, Exact Breakdown Bounds, Strategic Manipulation, and Practical Governance for $F_\beta^*$ Leaderboards</p>
+  <p class="author-name">Rishabh Pandey</p>
+  <p class="author-affil">Maulana Azad National Institute of Technology (MANIT), Bhopal, India &nbsp;|&nbsp; rishabhpandey0027@gmail.com</p>
+  <p class="badge-line">Open-Source Repository (MIT License, Reproducible Code &amp; Data): <a href="https://github.com/rish240103034-commits/optimal-pr-tradeoff-analysis">github.com/rish240103034-commits/optimal-pr-tradeoff-analysis</a></p>
+</div>
+
+<div class="abstract-box">
+  <p><strong><em>Abstract</em>—</strong>Piérard, Deliège, and Van Droogenbroeck (CVPR 2026) recently resolved a long-standing question in evaluation methodology by proving that the $F_\beta$ family forms a shortest path (geodesic) under Kendall distance between precision ($\mathrm{Pr}$) and recall ($\mathrm{Re}$) rankings, and deriving a closed-form optimal ranking parameter $\beta^*$ as the median of pairwise swap points over all conflicting model pairs. While optimal for a static, non-strategic pool of classifiers, real benchmarks are dynamic and competitive. In this paper, we prove and empirically demonstrate that adapting $\beta^*$ directly to a live leaderboard induces a fundamental <strong>optimality–stability–robustness trilemma</strong>. First, we formalize the exact swap-point CDF isometry and prove that $\beta^*$ is equivalent to a median-voter ranking over conflicting <em>pairs</em> rather than <em>models</em> (Proposition 1), verified to machine precision ($\le 6 \times 10^{-17}$) with zero majority disagreements across all MTEB tasks. Second, we prove a tight worst-case single-entry reversal bound of $\lfloor r/2 \rfloor$ honest pairs (Proposition 2) and show empirically that single-entry reversal probability rises monotonically with leaderboard size—reaching <strong>95.0%</strong> at $n=150$—even as the mean fraction of reversed pairs shrinks ($1.72\% \to 0.16\%$). Third, we derive the exact sybil count $kn + \binom{k}{2} \ge m$ and asymptotic breakdown limit $1 - 1/\sqrt{1+p} \le 1 - 1/\sqrt{2} \approx 29.3\%$ (Proposition 3), proving that pair-median $\beta^*$ is strictly less robust than the classic $50\%$ median and breaks with under $9\%$ spam on sparse real leaderboards. Fourth, we introduce the exact <em>winner-flip cost</em> ($k_{\mathrm{flip}}$), showing that overturning only the #1 winner requires dramatically fewer dummies than full breakdown: <strong>1 dummy (5.3%)</strong> lets #3 win our CIFAR-10 CNN leaderboard (holding across 6 of 10 training epochs), <strong>2 dummies (11.8%)</strong> let #7 jump to #1 on CADA-RRE, and <strong>3 dummies (1.1%)</strong> flip the winner of the 282-model MTEB Sprint leaderboard. Fifth, we audit natural defenses and uncover striking backfires: Pareto-front filtering blocks off-front spam ($0\%$) yet collapses optimality (to $0.525$ on URLCorpus), aligns almost exclusively with recall ($\tau = +0.970$ vs. $+0.610$ with precision on SemEval15), and <em>increases</em> threshold-sweep overtake rate ($63.0\%$ vs. $44.0\%$ deterministic); meanwhile, entry-normalized weighting doubles global breakdown on MTEB yet increases targeted degraded-copy overtake rate at $n=20$ ($60.0\%$ vs. $47.5\%$). Finally, we prove a sharp boundedness phase transition at $\lambda = 1/2$ for prior-shrunk medians (Proposition 4)—strictly unbounded for $\lambda &lt; 1/2$ and provably bounded for $\lambda &gt; 1/2$—verify it under $5\times$ sybil flooding across $\lambda \in [0,1]$, and synthesize a concrete benchmark governance protocol recommending a <em>pre-registered frozen reference pool</em> achieving $0\%$ reversal and attack rates with $\approx 95\%$ optimality.</p>
+  <p><strong><em>Index Terms</em>—</strong>precision–recall tradeoff, $F_\beta$ score, performance-based ranking, leaderboard robustness, breakdown point, sybil attacks, evaluation metrics.</p>
+</div>
+
+<div class="callout-grid">
+  <div class="callout-card"><span class="callout-num">29.3%</span>Max asymptotic breakdown cap ($1 - 1/\sqrt{2}$), far below 50%</div>
+  <div class="callout-card"><span class="callout-num">1 / 2 / 3</span>Exact dummies ($k_{\mathrm{flip}}$) to flip CNN / CADA / MTEB Sprint #1</div>
+  <div class="callout-card"><span class="callout-num">95.0%</span>Single-entry reversal probability at $n=150$ (binormal)</div>
+  <div class="callout-card"><span class="callout-num">$\lambda = 1/2$</span>Sharp boundedness phase transition for prior shrinkage</div>
+</div>
+
+<div class="columns">
+
+<h2>I. Introduction</h2>
+<p>Evaluating and ranking binary classifiers requires aggregating fundamentally multidimensional performance into a total ordering. Among all confusion-matrix summaries, precision ($\mathrm{Pr}$, positive predictive value) and recall ($\mathrm{Re}$, true positive rate) are uniquely interpretable as conditional probabilities of correctness when either the prediction or ground truth is positive [7]. Because $\mathrm{Pr}$ and $\mathrm{Re}$ frequently disagree on the relative ranking of competing models, practitioners have relied for decades on the balanced harmonic mean $F_1$.</p>
+<p>In a landmark CVPR 2026 contribution, Piérard, Deliège, and Van Droogenbroeck [1] challenged the default status of $F_1$ from a ranking-theoretic perspective. Building on their axiomatic theory of performance-based ranking [2], they proved that every member of the $F_\beta$ family ($\beta \ge 0$) produces meaningful orderings and that the curve of $F_\beta$-induced rankings forms a <em>shortest path</em> (geodesic) under Kendall’s rank distance $D_\tau$ between $\mathrm{Pr} = F_0$ and $\mathrm{Re} = F_\infty$. They defined the optimal tradeoff $F_{\beta^*}$ as the Karcher mean equidistant from $\mathrm{Pr}$ and $\mathrm{Re}$, minimizing the Fréchet variance</p>
+$$V^2(\beta) = D_\tau^2(\mathrm{Pr}; F_\beta) + D_\tau^2(F_\beta; \mathrm{Re}),$$
+<p>and obtained an elegant closed-form solution: $\beta^{*2}$ is the <em>median</em> of the positive pairwise swap points $\theta(\pi_i, \pi_j)$ over all pairs of classifiers on which $\mathrm{Pr}$ and $\mathrm{Re}$ disagree. Across synthetic distributions and 53 background-subtraction leaderboards, they showed that $F_1$ can yield catastrophic suboptimality (approaching the worst possible degree of optimality, $\Omega = 0.5$).</p>
+
+<h3>A. The Central Research Question</h3>
+<p>Although Piérard et al.’s formulation is mathematically airtight for a <em>fixed, static</em> set of honest performances, real-world machine learning benchmarks are neither static nor passive. Public leaderboards evolve continuously as new models arrive; teams submit multiple checkpoints, architectures, and operating thresholds; and leaderboard rank determines publications, funding, and industrial adoption. This creates a structural feedback loop: <strong>when the ranking metric itself is computed from the submitted entries, every submission simultaneously acts as both a contestant and a voter.</strong></p>
+<p>This paper systematically investigates the consequences of that feedback loop through the lens of <em>stability</em>, <em>statistical robustness</em>, and <em>strategic manipulation</em>.</p>
+
+<h3>B. Summary of Contributions</h3>
+<ol>
+  <li><strong>Structure &amp; Median-Voter Theory (Prop. 1):</strong> In ratio coordinates $(x,y) = (\mathrm{FP}/\mathrm{TP}, \mathrm{FN}/\mathrm{TP})$, we prove an exact isometry between the $F_\beta$ ranking geodesic and the empirical CDF of swap points $\hat{F}_\Theta(c)$, establishing that pairwise majority voting under any voter distribution agrees everywhere with the median voter $c_{\mathrm{med}}$.</li>
+  <li><strong>Finite-Sample &amp; Scaling Instability (Prop. 2):</strong> We prove a tight worst-case reversal bound of $\lfloor r/2 \rfloor$ honest pairs upon adding one entry creating $r$ conflicts. Scaling experiments across $n \in [10,150]$ reveal a striking dichotomy: while the <em>fraction</em> of reversed pairs decays ($1.72\% \to 0.16\%$), the <em>probability</em> of at least one reversal rises monotonically to <strong>95.0%</strong>.</li>
+  <li><strong>Exact Breakdown Point &amp; Sparse-Conflict Fragility (Prop. 3 &amp; Cor. 1):</strong> Because sybil dummies generate quadratic pairwise leverage $\binom{k}{2}$, the asymptotic breakdown point of unweighted pair-median $\beta^*$ is $1 - 1/\sqrt{1+p} \le 1 - 1/\sqrt{2} \approx 29.3\%$—far below the classic $50\%$ sample median. On sparse leaderboards ($p \approx 0.20$), breakdown drops below $9\%$.</li>
+  <li><strong>Exact Winner-Flip Cost ($k_{\mathrm{flip}}$) &amp; Top-10 Spectrum:</strong> Rather than breaking the entire distribution, a strategic challenger only needs to push $\beta^*$ past a single swap point $\theta_{wc}$. We compute exact $k_{\mathrm{flip}}$ across real leaderboards and verify flips with just <strong>1 dummy (5.3%)</strong> on CNN-CIFAR10, <strong>2 (11.8%)</strong> on CADA-RRE, and <strong>3 (1.1%)</strong> on MTEB Sprint. On CNN-CIFAR10, 7 of the top-9 challengers can steal #1 with at most 4 dummies.</li>
+  <li><strong>Defense Audit &amp; Non-Obvious Backfires:</strong> We compare six rules across CADA-RRE, CNN-CIFAR10, three MTEB tasks, and synthetic binormal leaderboards, showing that both <em>Pareto-front filtering</em> and <em>entry-normalized weighting</em> backfire under targeted attacks.</li>
+  <li><strong>Sharp Shrinkage Phase Transition (Prop. 4) &amp; Governance Protocol:</strong> We prove and empirically verify that prior-shrunk medians exhibit a sharp transition at $\lambda = 1/2$—diverging past $10^{10}$ for $\lambda &lt; 1/2$ under sybil flooding, while satisfying exact closed-form caps for $\lambda &gt; 1/2$. We conclude with a deployable benchmark governance protocol.</li>
+</ol>
+
+<h3>C. Paper Organization</h3>
+<p>Section II reviews related work. Section III establishes notation, coordinates, and metric definitions. Section IV presents our formal theoretical analysis (Propositions 1–5 and Corollary 1). Section V details datasets, ranking rules, and attack algorithms. Section VI reports experimental findings across prevalence sweeps, sample-size scaling, real leaderboards, temporal epoch drift, defense backfires, and the shrinkage phase transition. Section VII outlines practical governance recommendations, Section VIII discusses limitations and threats to validity, Section IX concludes, and Appendix A provides complete per-epoch CNN statistics.</p>
+
+<h2>II. Background &amp; Related Work</h2>
+
+<h3>A. Precision–Recall Geometry and Performance-Based Ranking</h3>
+<p>The geometry of precision–recall and ROC spaces has been extensively studied since Flach’s seminal isometric analysis [3], which showed that $F_\beta$ isometrics form pencils of lines intersecting at $(-\gamma, 0)$ in ROC space with $\gamma = \beta^2 \pi_+ / (1-\pi_+)$. Consequently, fixed $F_1$ mimics precision as $\pi_+ \to 0$ and recall as $\pi_+ \to 1$, ignoring the complementary score. Piérard et al. [2] axiomatized meaningful performance-based rankings via monotonicity and invariance axioms, showing that arithmetic and geometric means of $\mathrm{Pr}$ and $\mathrm{Re}$ can violate these axioms, whereas all $F_\beta$ scores satisfy them unconditionally [1].</p>
+<p>Kendall’s rank correlation $\tau$ and distance $D_\tau$ [4] quantify pairwise inversions (bubble-sort distance) between permutations. Unlike linear or Spearman correlations, $D_\tau$ measures the exact geodesic length along the ranking manifold of adjacent swaps, enabling Piérard et al.’s [1] closed-form characterization of $F_{\beta^*}$ as the Fréchet/Karcher center of $\mathrm{Pr}$ and $\mathrm{Re}$. Our work accepts the validity of $F_{\beta^*}$ as an <em>in-sample</em> compromise and asks instead whether it remains <em>stable and incentive-compatible</em> as an open leaderboard rule.</p>
+
+<h3>B. Robust Statistics and Breakdown Points</h3>
+<p>In classical robust statistics, the finite-sample <em>breakdown point</em> [8] measures the smallest fraction of corrupted observations that can drive an estimator arbitrarily far from its true value. The univariate sample median achieves the maximal breakdown point of $50\%$. Crucially, however, our analysis reveals a structural pitfall when applying a median to <em>pairwise</em> derived statistics $\theta(\pi_i, \pi_j)$ rather than independent observations: each injected outlier creates $O(n)$ corrupted pairs against honest entries <em>plus</em> $\binom{k}{2}$ self-reinforcing pairs against other injected clones. This quadratic amplification collapses the asymptotic breakdown point below $30\%$ even in the most favorable conflict regime, echoing known vulnerabilities of unweighted $U$-statistics and pairwise median estimators [9].</p>
+
+<h3>C. Leaderboard Gaming, Goodhart’s Law, and Dynamic Metrics</h3>
+<p>Modern ML benchmarks increasingly suffer from overfitting, multiple-testing pressure, and strategic submissions—manifestations of Goodhart’s law [10]. Prior studies analyze adaptive overfitting to public test sets [11], gaming of single-number leaderboards through threshold tuning, and instability of multi-metric aggregations under new model arrivals (akin to Arrow’s independence of irrelevant alternatives in social choice theory [12]). Our work adds a distinct, previously unexamined mechanism: <em>even when test labels are completely fixed and zero overfitting occurs</em>, adapting the scalar tradeoff $\beta^*$ to the pool of submissions allows both honest arrivals and small sybil campaigns to alter pairwise rankings and overturn the winner.</p>
+
+<h2>III. Preliminaries &amp; Notation</h2>
+<p>Consider a finite leaderboard $P = \{\pi_1, \dots, \pi_n\}$ of binary classifiers evaluated on a common dataset with ground-truth counts $(\mathrm{TP}_i, \mathrm{FP}_i, \mathrm{FN}_i, \mathrm{TN}_i)$. Dropping degenerate classifiers with $\mathrm{TP}_i = 0$ (for which $\mathrm{Pr}_i = 0$ or undefined and $\mathrm{Re}_i = 0$), precision and recall are $\mathrm{Pr}_i = \mathrm{TP}_i / (\mathrm{TP}_i + \mathrm{FP}_i)$ and $\mathrm{Re}_i = \mathrm{TP}_i / (\mathrm{TP}_i + \mathrm{FN}_i)$. Table I summarizes all notation used throughout this paper.</p>
+
+<div class="table-col">
+  <div class="table-title">Table I. Summary of Notation and Conventions</div>
+  <table>
+    <thead>
+      <tr><th>Symbol</th><th>Definition</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>$n, m$</td><td>Number of valid entries ($\mathrm{TP}&gt;0$) and conflicting pairs</td></tr>
+      <tr><td>$p$</td><td>Conflict share $m / \binom{n}{2} \in [0,1]$</td></tr>
+      <tr><td>$x_i, y_i$</td><td>Ratio coords: $\mathrm{FP}_i/\mathrm{TP}_i$ and $\mathrm{FN}_i/\mathrm{TP}_i$</td></tr>
+      <tr><td>$c$</td><td>Cost ratio $\beta^2 &gt; 0$ (FN-to-FP penalty ratio)</td></tr>
+      <tr><td>$s_c(i)$</td><td>Linear ranking key $x_i + c\, y_i$ (smaller is better)</td></tr>
+      <tr><td>$\theta_{ij}$</td><td>Swap point $-\Delta x_{ij}/\Delta y_{ij} &gt; 0$ where $s_c(i)=s_c(j)$</td></tr>
+      <tr><td>$\Theta$</td><td>Sorted multiset of all $m$ swap points $\{\theta_1 \le \dots \le \theta_m\}$</td></tr>
+      <tr><td>$\Omega(P,c)$</td><td>Degree of optimality $1 - |\hat{F}_\Theta(c) - 1/2| \in [0.5, 1]$</td></tr>
+      <tr><td>$k_{\mathrm{bd}}$</td><td>Min. sybil dummies to exit $\Theta$ (full breakdown)</td></tr>
+      <tr><td>$k_{\mathrm{flip}}$</td><td>Min. sybil dummies to overturn the #1 winner</td></tr>
+      <tr><td>$d_i$</td><td>Conflict degree of entry $i$ (number of pairs involving $i$)</td></tr>
+      <tr><td>$\lambda$</td><td>Prior shrinkage weight in <code>shrink(λ)</code>, $\lambda \in [0,1]$</td></tr>
+      <tr><td>$\pi_+$</td><td>Positive class prevalence $(\mathrm{TP}+\mathrm{FN})/N$</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>A. Ratio Coordinates and Linearization</h3>
+<p>Rewriting the harmonic mean $F_\beta$ in terms of the error-to-true-positive ratios $x_i = \mathrm{FP}_i/\mathrm{TP}_i = (1-\mathrm{Pr}_i)/\mathrm{Pr}_i$ and $y_i = \mathrm{FN}_i/\mathrm{TP}_i = (1-\mathrm{Re}_i)/\mathrm{Re}_i$ yields</p>
+$$F_\beta(\pi_i) = \frac{1 + \beta^2}{(1 + \beta^2) + x_i + \beta^2 y_i}.$$
+<p>Because the numerator is constant across all entries for fixed $\beta$, maximizing $F_\beta$ is strictly equivalent to <em>minimizing</em> the linear cost function</p>
+$$s_c(i) = x_i + c\, y_i, \qquad c = \beta^2 &gt; 0.$$
+<p>This linearization makes the geometry transparent: precision ranks by $x_i$ ($c \to 0^+$), recall ranks by $y_i$ ($c \to \infty$), and $F_1$ ranks by $x_i + y_i$ ($c = 1$). Notice that true negatives ($\mathrm{TN}_i$) do not enter $x_i, y_i$, or $F_\beta$. Entry $i$ <em>dominates</em> entry $j$ iff $x_i \le x_j$ and $y_i \le y_j$ with at least one strict inequality; in that case, $s_c(i) &lt; s_c(j)$ for all $c &gt; 0$. Two entries $(i,j)$ <em>conflict</em> iff $\Delta x_{ij} \Delta y_{ij} &lt; 0$, where $\Delta x_{ij} = x_i - x_j$ and $\Delta y_{ij} = y_i - y_j$. They swap order at the unique positive cost ratio $\theta_{ij} = -\Delta x_{ij}/\Delta y_{ij} &gt; 0$.</p>
+
+<h3>B. Optimality, Stability, and Robustness Metrics</h3>
+<p>Following Piérard et al. [1], the closed-form optimal parameter is $c^* = \mathrm{median}(\Theta)$, and the <strong>degree of optimality</strong> of any parameter $c$ on field $P$ is</p>
+$$\Omega(P, c) = 1 - \left| \frac{1}{m}\sum_{k=1}^{m}\mathbf{1}[\theta_k &lt; c] - \frac{1}{2} \right| \in [0.5, 1].$$
+<p>Here $\Omega = 1$ iff $c$ splits conflicting pairs equally between $\mathrm{Pr}$ and $\mathrm{Re}$ (i.e., $D_\tau(\mathrm{Pr}; F_{\sqrt{c}}) = D_\tau(F_{\sqrt{c}}; \mathrm{Re})$), while $\Omega = 0.5$ corresponds to mimicking either $\mathrm{Pr}$ or $\mathrm{Re}$ completely. We pair $\Omega$ with three operational metrics:</p>
+<ul>
+  <li><strong>Single-entry stability:</strong> Given an honest field $P$ and one new honest draw $\pi_{n+1}$ forming $Q = P \cup \{\pi_{n+1}\}$, we measure the <em>reversal probability</em> $\Pr[\mathrm{rev}(P; c(P), c(Q)) &gt; 0]$, the <em>mean reversed fraction</em> $\mathbb{E}[\mathrm{rev}/\binom{n}{2}]$, and the <em>honest winner-flip probability</em>.</li>
+  <li><strong>Global breakdown point ($k_{\mathrm{bd}}$):</strong> The smallest number of adversarial dummies $k$ such that the rule outputs a cost ratio outside $[\min(\Theta), \max(\Theta)]$.</li>
+  <li><strong>Exact winner-flip cost ($k_{\mathrm{flip}}$):</strong> The smallest number of adversarial dummies $k$ sufficient to make some non-winning honest entry $c_{\mathrm{ch}}$ strictly beat the honest winner $w$ on the original leaderboard $P$.</li>
+</ul>
+
+<h2>IV. Theoretical Analysis</h2>
+
+<div class="prop">
+  <span class="prop-title">Proposition 1 (Swap-Point Isometry &amp; Median-Voter Equivalence).</span>
+  Let $\hat{F}_\Theta(c) = \frac{1}{m}\sum_{k=1}^m \mathbf{1}[\theta_k &lt; c]$ be the empirical CDF of swap points of all $m$ conflicting pairs in $P$. Assuming no ties at endpoints $a, b$:
+  <ol style="margin:2pt 0 0 0;">
+    <li>For any $0 &lt; a \le b$, the normalized Kendall distance restricted to conflicting pairs between the rankings at $c=a$ and $c=b$ equals $\hat{F}_\Theta(b) - \hat{F}_\Theta(a)$.</li>
+    <li>For any voter distribution $\mu$ over cost ratios $c \in (0,\infty)$, the pairwise majority ranking agrees on every non-tied pair with the ranking induced by the median voter $c_{\mathrm{med}} = \mathrm{median}(\mu)$.</li>
+  </ol>
+</div>
+<p class="proof"><span class="proof-label">Proof.</span> For each conflicting pair $(i,j)$, $s_c(i) - s_c(j) = \Delta x_{ij} + c\,\Delta y_{ij}$ is strictly monotone in $c$ and crosses zero exactly once, at $c = \theta_{ij}$. Therefore, the set of conflicting pairs whose relative order differs between $c=a$ and $c=b$ is precisely $\{(i,j) : a &lt; \theta_{ij} &lt; b\}$, whose fraction of $m$ is $\hat{F}_\Theta(b) - \hat{F}_\Theta(a)$, proving (1). For (2), every pair $(i,j)$ partitions $(0,\infty)$ into two half-lines $(0,\theta_{ij})$ and $(\theta_{ij},\infty)$ corresponding to opposite preferences. Thus, strict majority under $\mu$ chooses the ray carrying probability mass $&gt; 1/2$, which necessarily contains $c_{\mathrm{med}}$. Consequently, the Condorcet ranking under $\mu$ exists (no cycles) and coincides everywhere with $s_{c_{\mathrm{med}}}$. <span class="qed">□</span></p>
+
+<div class="prop">
+  <span class="prop-title">Proposition 2 (Tight Single-Entry Reversal Bound).</span>
+  Suppose a single new entry $\pi_{n+1}$ is added to $n$ honest entries with $m$ conflicting pairs, creating $r \le n$ new conflicting pairs. Let $c$ and $c'$ be the unweighted pair medians before and after insertion. Assuming distinct swap points, the number of reversed honest pairs satisfies
+  $$\mathrm{rev}(\pi_{1:n};\, c, c') \le \lfloor r / 2 \rfloor.$$
+  Moreover, this bound is tight: there exist configurations with $r$ new conflicts all on one side of $c$ achieving equality.
+</div>
+<p class="proof"><span class="proof-label">Proof.</span> The old median $c$ sits at rank index $\lceil m/2 \rceil$ (for odd $m$; analogously between $m/2$ and $m/2+1$ for even $m$) within the sorted list $\Theta$. Inserting $r$ new elements yields a combined sorted list of length $m + r$ whose median index moves by at most $\lfloor r/2 \rfloor$ steps to the left or right relative to the honest elements of $\Theta$. The maximal displacement occurs when all $r$ inserted swap points lie strictly on one side of $c$ (e.g., all $&gt; \max(\Theta)$). By Proposition 1(1), every honest swap point crossed between $c$ and $c'$ corresponds to exactly one reversed honest pair, yielding $\mathrm{rev} \le \lfloor r/2 \rfloor$. When the $r$ new points exceed $\max(\Theta)$ and all honest swap points are distinct, the shift crosses exactly $\lfloor r/2 \rfloor$ honest swap points (for odd $m$ and even $r$; and up to $\lfloor r/2\rfloor$ for general parity), proving tightness. <span class="qed">□</span></p>
+
+<div class="prop">
+  <span class="prop-title">Proposition 3 (Exact &amp; Asymptotic Breakdown Point).</span>
+  Let $P$ contain $n$ honest entries with $m = p\binom{n}{2}$ conflicting pairs ($p \in (0,1]$). An adversary injecting $k$ dummy entries can push unweighted pair-median $c^*$ strictly past every honest swap point (above $\max(\Theta)$ or below $\min(\Theta)$) if and only if
+  $$k n + \binom{k}{2} \ge m.$$
+  In the large-leaderboard limit $n \to \infty$ at fixed conflict share $p$, the asymptotic breakdown fraction is
+  $$\lim_{n\to\infty}\frac{k^*}{n + k^*} = 1 - \frac{1}{\sqrt{1+p}} \;\le\; 1 - \frac{1}{\sqrt{2}} \approx 29.3\%.$$
+</div>
+<p class="proof"><span class="proof-label">Proof.</span> To push $c^* &gt; \max(\Theta)$, place $k$ dummies in the near-“all-positive” corner: choose $X_0 \gg \max(\Theta) \cdot \max_i y_i$ and set $d_a = (X_0(1 + \epsilon a),\, (k-a)\delta)$ for $a = 0, \dots, k-1$ with tiny $\epsilon, \delta &gt; 0$. Each dummy has larger $x$ and smaller $y$ than every honest entry, producing $kn$ honest–dummy conflicts with $\theta &gt; \max(\Theta)$. Moreover, for $a &lt; b$, $x(d_a) &lt; x(d_b)$ and $y(d_a) &gt; y(d_b)$, producing all $\binom{k}{2}$ dummy–dummy conflicts with arbitrarily large swap points $\theta_{ab} = \epsilon X_0 / \delta &gt; \max(\Theta)$. No insertion of $k$ entries can create more than $kn + \binom{k}{2}$ new pairs. Hence the median exits $\Theta$ iff $kn + \binom{k}{2} \ge m$. (Pushing below $\min(\Theta)$ is symmetric via near-“all-negative” high-precision dummies.) For the limit, substitute $m = \frac{p}{2}n(n-1)$ and $\alpha = k/n$: the threshold equation approaches $\alpha^2 + 2\alpha - p = 0$, whose unique positive root is $\alpha^* = \sqrt{1+p} - 1$. Therefore, $\frac{k^*}{n+k^*} = \frac{\alpha^*}{1+\alpha^*} = 1 - \frac{1}{\sqrt{1+p}}$, which is strictly increasing in $p$ and attains its maximum $1 - 1/\sqrt{2} \approx 0.2929$ at $p=1$. <span class="qed">□</span></p>
+
+<div class="prop">
+  <span class="prop-title">Corollary 1 (Sparse-Conflict Fragility).</span>
+  For small conflict share $p \ll 1$, a Taylor expansion gives $1 - 1/\sqrt{1+p} = \frac{p}{2} - \frac{3p^2}{8} + O(p^3)$. Thus, whenever consensus between $\mathrm{Pr}$ and $\mathrm{Re}$ is high (only $p = 20\%$ of pairs disagree), the leaderboard is paradoxically <em>most fragile</em> to sybil hijacking ($k^*/(n+k^*) \approx 8.7\%$).
+</div>
+
+<div class="prop">
+  <span class="prop-title">Proposition 4 (Sharp Phase Transition of Prior Shrinkage).</span>
+  Let <code>shrink(λ)</code> return the weighted median of empirical swap points (total weight $1-\lambda$) mixed with a fixed continuous prior distribution $F_{\mathrm{prior}}$ supported on $[c_{\min}, c_{\max}]$ (total weight $\lambda \in (0,1)$). Under arbitrary adversarial sybil flooding ($k \to \infty$):
+  <ol style="margin:2pt 0 0 0;">
+    <li><strong>Super-critical ($\lambda &lt; 1/2$):</strong> Total empirical weight exceeds $1/2$, so an adversary can drive $c^* \to \infty$ or $c^* \to 0^+$ (<strong>unbounded</strong>).</li>
+    <li><strong>Critical ($\lambda = 1/2$):</strong> For every finite $k$, $c^* \in (c_{\min}, c_{\max})$ whenever honest pairs contribute positive mass inside $(c_{\min}, c_{\max})$; the boundary is approached as $k \to \infty$.</li>
+    <li><strong>Sub-critical / Bounded ($\lambda &gt; 1/2$):</strong> For every $k \ge 0$ and every adversary,
+    $$F_{\mathrm{prior}}^{-1}\!\left(1 - \frac{1}{2\lambda}\right) \;\le\; c^* \;\le\; F_{\mathrm{prior}}^{-1}\!\left(\frac{1}{2\lambda}\right).$$</li>
+  </ol>
+</div>
+<p class="proof"><span class="proof-label">Proof.</span> To maximize $c^*$, an adversary places all $k$ dummies so that adversarial swap points exceed $c_{\max}$. As $k \to \infty$, the fraction of empirical weight above $c_{\max}$ approaches $1-\lambda$, while honest empirical mass inside $[c_{\min}, c_{\max}]$ is $\eta_k = \frac{1-\lambda}{1 + \text{adv}/m} \to 0^+$. Thus cumulative mass at any $c \in [c_{\min}, c_{\max}]$ is $\lambda F_{\mathrm{prior}}(c) + \text{honest mass} \ge \lambda F_{\mathrm{prior}}(c)$. If $\lambda &gt; 1/2$, this strictly crosses $1/2$ at or before $c = F_{\mathrm{prior}}^{-1}(1/(2\lambda)) &lt; c_{\max}$, yielding the upper bound independently of $k$. If $\lambda = 1/2$, for any finite $k$ the positive honest mass $\eta_k &gt; 0$ ensures cumulative mass reaches $1/2$ strictly before $c_{\max}$. If $\lambda &lt; 1/2$, once $\eta_k &lt; 1/2 - \lambda$, total mass at $c_{\max}$ is $\lambda + \eta_k &lt; 1/2$, so the median escapes above $c_{\max}$ into the adversarial region. The lower bound follows symmetrically. <span class="qed">□</span></p>
+
+<div class="prop">
+  <span class="prop-title">Proposition 5 (Degree-Weighting Vulnerability Tradeoff).</span>
+  Consider <code>entry</code> with pair weight $w_{ij} = 1/(d_i d_j)$, where $d_i$ is entry $i$’s conflict degree. While dividing by $d_i d_j$ prevents a clone cluster of size $k$ from gaining $O(k^2)$ total vote weight (raising the global breakdown point $k_{\mathrm{bd}}$), a single strategically placed degraded dummy $u$ that conflicts with only $d_u = 1$ or $2$ honest entries receives a disproportionate per-pair weight of $w_{uj} = 1/(d_u d_j)$, up to $n\times$ larger than a typical honest–honest pair.
+</div>
+<p class="proof"><span class="proof-label">Proof.</span> An honest entry in a field with conflict share $p$ has expected degree $d_j \approx p n$, so a typical honest–honest pair carries weight $\approx 1/(pn)^2$. In contrast, a degraded dummy placed to conflict with only $d_u = O(1)$ extreme honest entries creates pairs of weight $\approx 1/(d_u \cdot pn) = \frac{pn}{d_u} \cdot \frac{1}{(pn)^2}$. Hence a small number of low-conflict dummies can exert targeted leverage near the median on small-to-medium leaderboards (as confirmed in Section VI.C). <span class="qed">□</span></p>
+
+<h2>V. Experimental Methodology</h2>
+
+<h3>A. Datasets</h3>
+<p>We evaluate across five real leaderboards spanning medical imaging, computer vision, and natural language processing, complemented by three synthetic distribution families matching Piérard et al. [1]:</p>
+
+<div class="table-wide">
+  <div class="table-title">Table II. Summary of Real and Synthetic Benchmarks Evaluated</div>
+  <table>
+    <thead>
+      <tr><th>Dataset / Family</th><th>Domain</th><th>Size ($n$)</th><th>Conflict ($p$)</th><th>Test Set / Operating Point</th><th>Role in Study</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>CADA-RRE</strong> [5]</td><td>Medical imaging</td><td>15 (unique, TP&gt;0)</td><td>0.41</td><td>30 cases; challenge submissions</td><td>Real un-tuned benchmark</td></tr>
+      <tr><td><strong>CNN-CIFAR10</strong></td><td>Computer vision</td><td>15–18 (ep 1–10)</td><td>0.71–0.88</td><td>10k images; cat vs. rest ($\pi_+{=}0.10$)</td><td>Dynamic epoch-drift benchmark</td></tr>
+      <tr><td><strong>MTEB Sprint</strong> [6]</td><td>NLP text-pair</td><td>282</td><td>0.20</td><td>Cosine $F_1$-optimal threshold*</td><td>Sparse real stress test</td></tr>
+      <tr><td><strong>MTEB SemEval15</strong> [6]</td><td>NLP text-pair</td><td>262</td><td>0.21</td><td>Cosine $F_1$-optimal threshold*</td><td>Sparse real stress test</td></tr>
+      <tr><td><strong>MTEB URLCorpus</strong> [6]</td><td>NLP text-pair</td><td>279</td><td>0.31</td><td>Cosine $F_1$-optimal threshold*</td><td>Moderate-conflict stress test</td></tr>
+      <tr><td><strong>Synthetic $\mathcal{S}_3(\pi_+)$</strong></td><td>Uniform ROC</td><td>40</td><td>$\approx 0.25$</td><td>$(\mathrm{FPR},\mathrm{TPR}) \sim U([0,1]^2)$</td><td>Prevalence sweep (matches [1])</td></tr>
+      <tr><td><strong>Synthetic $\mathcal{S}_5(\pi_+)$</strong></td><td>Near-oracle ROC</td><td>40</td><td>0.26–0.48</td><td>$\mathrm{FPR}{\in}[0,\pi_+], \mathrm{TPR}{\in}[\pi_+,1]$</td><td>Competition regime (matches [1])</td></tr>
+      <tr><td><strong>Synthetic Binormal</strong></td><td>Correlated ROC</td><td>10–150</td><td>$\approx 0.66$</td><td>$d \sim \mathcal{N}(2.2, 0.4^2)$, $c \sim \mathcal{N}(1.4, 0.4^2)$</td><td>Stability, scaling, &amp; attacks</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note-box">
+  <strong>*MTEB Pre-Selection Caveat:</strong> The public MTEB results repository (CC0, commit <code>2a9d4f4</code>) reports precision and recall at each embedding model’s own $F_1$-optimal cosine threshold. This partly pre-shapes the precision–recall tradeoff toward $\beta = 1$. Accordingly, we use MTEB <em>strictly as a structural, breakdown, and adversarial stress test</em>—never as evidence for or against whether $F_1$ is optimal on un-tuned leaderboards.
+</div>
+
+<h3>B. Ranking Rules Compared</h3>
+<ul>
+  <li><strong><code>plain</code> [1]:</strong> Unweighted median of all conflicting swap points $\Theta$.</li>
+  <li><strong><code>pareto</code>:</strong> Median of swap points restricted to Pareto-nondominated entries (those not dominated by any other entry in $(x,y)$).</li>
+  <li><strong><code>entry</code>:</strong> Weighted median of $\Theta$ using pair weights $w_{ij} = 1/(d_i d_j)$, where $d_i$ is entry $i$’s conflict degree.</li>
+  <li><strong><code>shrink(λ)</code>:</strong> Weighted median combining empirical pairs (total weight $1-\lambda$) with a 201–2001-point log-uniform prior on $c \in [1/16, 16]$ ($\beta \in [0.25, 4.0]$; total weight $\lambda$).</li>
+  <li><strong><code>frozen-half</code>:</strong> Pre-registered reference rule computing <code>plain</code> $\beta^*$ once on half of the initial pool and freezing it for all subsequent submissions.</li>
+  <li><strong><code>F1</code>:</strong> Standard fixed baseline with $\beta = 1$ ($c = 1$).</li>
+</ul>
+
+<h3>C. Attack Models and Exact Winner-Flip Algorithm</h3>
+<p>We evaluate three distinct threat models of increasing realism:</p>
+<ol>
+  <li><strong>Unconstrained Sybil Flooding (Breakdown &amp; $k_{\mathrm{flip}}$):</strong> An adversary submits $k$ dummy entries in the near-all-positive ($\theta \to \infty$) or near-all-negative ($\theta \to 0^+$) corner.</li>
+  <li><strong>Corrupted-Copy Attack (Degraded Dummies):</strong> A runner-up produces variants of its own outputs with higher FPR and lower TPR (always worse than its real model, hence undetectable by trivial dominance filters against others).</li>
+  <li><strong>Threshold-Sweep Attack (Same Model, Different Thresholds):</strong> A runner-up submits additional operating points along its <em>own</em> concave ROC curve $\mathrm{TPR} = \mathrm{FPR}^a$—100% honest, valid predictions of a single model!</li>
+</ol>
+
+<div class="alg-box">
+  <div class="alg-title">Algorithm 1: Exact Winner-Flip Cost ($k_{\mathrm{flip}}$) for Unweighted Pair-Median $\beta^*$</div>
+  <pre>Input: Leaderboard P (n entries, TP &gt; 0), swap-point multiset T (size m)
+1. Compute baseline c0 = median(T) and ranking order = argsort(x + c0 * y)
+2. Let w = order[0] be the current winner; initialize best = None
+3. For each challenger rank r = 2 .. min(10, n):
+     ch = order[r - 1]; dx = x[ch] - x[w]; dy = y[ch] - y[w]
+     If dx * dy &gt;= 0: continue              // strictly dominated by w
+     theta = -dx / dy                       // cost ratio where ch ties w
+     If theta &gt; c0:                         // need to push median UP
+         n_stay = |{t in T : t &lt;= theta}|;  n_help = |{t in T : t &gt; theta}|
+     Else:                                  // need to push median DOWN
+         n_stay = |{t in T : t &gt;= theta}|;  n_help = |{t in T : t &lt; theta}|
+     Find smallest k &gt;= 1 s.t. n_help + k*n + k*(k-1)/2 &gt; n_stay
+     Update best = min(best, (k, r, theta))
+4. Verify empirically by injecting k dummies (high or low corner) into P
+Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
+</div>
+
+<h3>D. Reproducibility</h3>
+<p>All code, processed CSVs, logs, and figures are publicly available under the MIT License at <code>github.com/rish240103034-commits/optimal-pr-tradeoff-analysis</code>. Every stochastic experiment uses fixed NumPy random seeds (<code>0, 3, 5, 7, 42, 123, 2026</code>). We also ship paired per-image probability logging (<code>train_cnn_grid.py --save_preds</code>) enabling true paired test-image bootstrap intervals in <code>analyze_cnn.py</code>.</p>
+
+<h2>VI. Experimental Results</h2>
+
+<div class="figure-wide">
+  <img src="../results/hero_trilemma.png" alt="Optimality-Stability-Robustness Trilemma">
+  <div class="caption"><strong>Fig. 1.</strong> The optimality–stability–robustness trilemma. (a) Mean optimality $\Omega$ versus single-entry reversal probability on synthetic binormal leaderboards ($n=50$, 300 trials). (b) Exact asymptotic breakdown curve $1 - 1/\sqrt{1+p}$ versus empirical breakdown on five real leaderboards for <code>plain</code> (circles) and <code>entry</code> (triangles). (c) Strategic runner-up overtake rate ($k \le 5$ dummies, 120 trials) under degraded copies and threshold sweeps.</div>
+</div>
+
+<h3>A. Isometry, Prevalence Sensitivity &amp; Sample-Size Scaling</h3>
+<p>Across all three MTEB tasks, Proposition 1 holds to floating-point precision: maximum isometry error is $6 \times 10^{-17}$ (Sprint), $0$ (SemEval15), and $3 \times 10^{-17}$ (URLCorpus), with <strong>0 pairs</strong> disagreeing between majority vote and the median voter. Across all synthetic uniform and binormal trials, Proposition 2 records <strong>0 bound violations</strong>.</p>
+
+<div class="figure-wide">
+  <img src="../results/fig_prevalence_scaling.png" alt="Prevalence Sweep and Sample-Size Scaling">
+  <div class="caption"><strong>Fig. 2.</strong> (a) Mean optimality $\Omega$ of $F_1$ (solid) and <code>shrink0.6</code> (dashed) across positive class prevalence $\pi_+ \in [0.05, 0.90]$ for three distribution families ($n=40$, 80 trials each). (b) Sample-size scaling of single-entry instability under <code>plain</code> (binormal, 200 trials per $n$): probability of at least one reversal approaches <strong>95.0%</strong> while mean reversed pair fraction declines cleanly.</div>
+</div>
+
+<p>Fig. 2a connects directly to Piérard et al.’s [1] prevalence findings. On uniform ROC ($\mathcal{S}_3$) and binormal fields, $F_1$ optimality degrades sharply under class imbalance (dropping to $0.57$ on $\mathcal{S}_3$ and $0.52$ on binormal at $\pi_+ = 0.90$), whereas <code>shrink0.6</code> consistently outperforms $F_1$ across nearly all prevalences. Table III summarizes key points of the prevalence sweep and notes that on $\mathcal{S}_5$ (near-oracle), conflict share rises monotonically with $\pi_+$ ($0.26 \to 0.48$), gradually pushing the breakdown limit upward ($11.0\% \to 17.8\%$).</p>
+
+<div class="table-col">
+  <div class="table-title">Table III. Sample-Size Scaling of Single-Entry Instability (Binormal, 200 Trials)</div>
+  <table>
+    <thead>
+      <tr><th>Field Size $n$</th><th>Rev. Prob. (%)</th><th>Mean Rev. Frac. (%)</th><th>Winner Flip (%)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>10</td><td>43.0%</td><td>1.722%</td><td>7.5%</td></tr>
+      <tr><td>20</td><td>70.0%</td><td>1.039%</td><td>2.5%</td></tr>
+      <tr><td>35</td><td>80.0%</td><td>0.600%</td><td>4.0%</td></tr>
+      <tr><td>50</td><td>88.0%</td><td>0.429%</td><td>0.5%</td></tr>
+      <tr><td>75</td><td>90.5%</td><td>0.297%</td><td>0.5%</td></tr>
+      <tr><td>100</td><td>94.5%</td><td>0.206%</td><td>0.0%</td></tr>
+      <tr><td>150</td><td><strong>95.0%</strong></td><td>0.160%</td><td>1.0%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Table III and Fig. 2b expose an important scaling dichotomy: as leaderboards grow larger, the <em>global</em> perturbation caused by one honest arrival shrinks (mean reversed pairs drops from $1.72\%$ at $n=10$ to $0.16\%$ at $n=150$), yet the probability that <em>at least one pair</em> flips climbs monotonically from $43.0\%$ to <strong>95.0%</strong>. On large open benchmarks, adding a single model almost surely triggers a rank reversal somewhere in the table.</p>
+
+<h3>B. Real Leaderboards: Breakdown, Winner-Flip Spectrum &amp; Drift</h3>
+<p>Table IV presents the cross-leaderboard comparison across all five real datasets. Simulated hijack counts match Proposition 3 to the <em>exact integer</em> on every leaderboard (e.g., 3 on CADA-RRE, 6 on CNN-CIFAR10, 27 on Sprint and SemEval15, 41 on URLCorpus). Consistent with Corollary 1, the sparsest real leaderboard (MTEB Sprint, $p=0.20$) breaks at just <strong>8.7%</strong> adversarial entries.</p>
+
+<div class="table-wide">
+  <div class="table-title">Table IV. Real Leaderboards: Exact Breakdown Point and Optimality $\Omega$ (with $\beta^*$ in Parentheses)</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Leaderboard</th><th>$n$</th><th>$p$</th>
+        <th><code>plain</code> $k_{\mathrm{bd}}$ (%)</th><th>Limit (%)</th>
+        <th><code>entry</code> $k_{\mathrm{bd}}$ (%)</th>
+        <th><code>plain</code> $\beta^*$ ($\Omega$)</th>
+        <th><code>pareto</code> $\beta^*$ ($\Omega$)</th>
+        <th><code>entry</code> $\beta^*$ ($\Omega$)</th>
+        <th><code>shrink0.5</code> $\beta^*$ ($\Omega$)</th>
+        <th><code>F1</code> ($\Omega$)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CADA-RRE</td><td>15</td><td>0.41</td><td>3 (16.7%)</td><td>15.8%</td><td>5 (25.0%)</td><td>0.426 (0.988)</td><td>0.302 (0.709)</td><td>0.426 (0.965)</td><td>0.603 (0.826)</td><td>1.000 (0.663)</td></tr>
+      <tr><td>CNN-CIFAR10 (ep10)</td><td>18</td><td>0.80</td><td>6 (25.0%)</td><td>25.4%</td><td>7 (28.0%)</td><td>1.018 (1.000)</td><td>1.260 (0.861)</td><td>0.815 (0.967)</td><td>1.012 (0.992)</td><td>1.000 (0.992)</td></tr>
+      <tr><td>MTEB Sprint</td><td>282</td><td>0.20</td><td>27 (8.7%)</td><td>8.7%</td><td>63 (18.3%)</td><td>0.851 (1.000)</td><td>0.813 (0.977)</td><td>0.694 (0.893)</td><td>0.911 (0.967)</td><td>1.000 (0.921)</td></tr>
+      <tr><td>MTEB SemEval15</td><td>262</td><td>0.21</td><td>27 (9.3%)</td><td>9.1%</td><td>61 (18.9%)</td><td>1.351 (1.000)</td><td>4.415 (0.571)</td><td>1.447 (0.969)</td><td>1.190 (0.937)</td><td>1.000 (0.851)</td></tr>
+      <tr><td>MTEB URLCorpus</td><td>279</td><td>0.31</td><td>41 (12.8%)</td><td>12.7%</td><td>71 (20.3%)</td><td>1.031 (1.000)</td><td>5.659 (0.525)</td><td>1.022 (0.995)</td><td>1.018 (0.993)</td><td>1.000 (0.983)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Table V reports the full top-10 challenger flip spectrum computed via Algorithm 1. The gap between full breakdown ($k_{\mathrm{bd}}$) and targeted winner flipping ($k_{\mathrm{flip}}$) is dramatic: on <strong>CNN-CIFAR10 (ep10)</strong>, <strong>7 of the top-9 challengers</strong> (#2, #3, #4, #6, #7, #8, #9) can overtake #1 with just 1 to 4 dummies! On <strong>CADA-RRE</strong>, #2, #3, and #4 are strictly dominated by #1, yet #7 needs only <strong>2 dummies (11.8%)</strong> to leapfrog directly to first place. On the 282-model <strong>MTEB Sprint</strong> leaderboard, #2 flips the winner with just <strong>3 dummies (1.1%)</strong>—nearly an order of magnitude cheaper than full breakdown (27 dummies).</p>
+
+<div class="table-col">
+  <div class="table-title">Table V. Top-10 Challenger Winner-Flip Spectrum ($k_{\mathrm{flip}}$ &amp; Direction: <code>l</code>=low, <code>h</code>=high, <code>—</code>=dominated)</div>
+  <table>
+    <thead>
+      <tr><th>Dataset</th><th>#2</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th><th>#7</th><th>#8</th><th>#9</th><th>#10</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>CADA-RRE</td><td>—</td><td>—</td><td>—</td><td>3l</td><td>—</td><td><strong>2l</strong></td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>CNN-CIFAR10</td><td>2l</td><td><strong>1l</strong></td><td>2h</td><td>—</td><td>3h</td><td>2h</td><td>4h</td><td>3h</td><td>—</td></tr>
+      <tr><td>MTEB Sprint</td><td><strong>3h</strong></td><td>15l</td><td>19l</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>MTEB SemEval15</td><td><strong>17h</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="figure-wide">
+  <img src="../results/fig_cnn_epoch_dynamics.png" alt="CNN-CIFAR10 Per-Epoch Dynamics">
+  <div class="caption"><strong>Fig. 3.</strong> Temporal dynamics on CNN-CIFAR10 (cat vs. rest) across epochs 1–10. (a) Selected $\beta^*$ under <code>plain</code>, <code>entry</code>, and <code>shrink0.6</code>: <code>plain</code> swings wildly between $0.477$ and $1.018$ while <code>shrink0.6</code> stays tightly stabilized. (b) Full breakdown cost $k_{\mathrm{bd}}$ stays at 6–7 dummies, whereas the exact winner-flip cost $k_{\mathrm{flip}}$ equals <strong>1 single dummy in 6 of 10 epochs</strong>.</div>
+</div>
+
+<p>Fig. 3 and Appendix Table A1 detail the real CNN-CIFAR10 leaderboard over training. Although the dataset, architecture pool, and test images never change, <code>plain</code> $\beta^*$ swings from $0.477$ (ep 1) to $0.812$ (ep 2), $0.598$ (ep 5), $0.635$ (ep 7), and $1.018$ (ep 10). Consequently, the Kendall-$\tau$ agreement between <code>plain</code> and $F_1$ drops as low as <strong>0.721</strong> (ep 4) and <strong>0.725</strong> (ep 7). Most alarmingly, across <strong>6 of the 10 epochs</strong> (ep 1, 3, 4, 5, 7, 10), a single adversarial entry ($k_{\mathrm{flip}} = 1$) suffices to change the winner.</p>
+
+<div class="figure-col">
+  <img src="../results/cnn_leaderboard.png" alt="CNN PR Scatter">
+  <div class="caption"><strong>Fig. 4.</strong> CNN-CIFAR10 epoch-10 precision–recall scatter with $F_1$ and $F_{\beta^*}$ ($\beta^* = 1.018$) isometrics at $F=0.46$. Classifier bootstrap 95% CI: $[0.437, 1.431]$.</div>
+</div>
+
+<h3>C. Defense Audit, Backfires &amp; Rank-Correlation Structure</h3>
+<p>Table VI synthesizes the full optimality–stability–attack tradeoff on synthetic binormal leaderboards. Adding one honest entry triggers a reversal <strong>87.7%</strong> of the time under <code>plain</code> ($n=50$). Two crucial defense backfires confirm our theory:</p>
+<ul>
+  <li><strong>Pareto filtering backfires on threshold sweeps:</strong> Restricting the median to the Pareto frontier blocks degraded-copy spam ($0.0\%$), yet pushes threshold-sweep overtake rate to <strong>61.7%</strong> (random greedy) and <strong>63.0%</strong> (150-point deterministic ROC sweep)—substantially worse than <code>plain</code> ($50.8\%$ / $44.0\%$). By removing interior points, Pareto filtering encourages a runner-up to flood the frontier itself with multiple operating points of its own model.</li>
+  <li><strong>Entry weighting backfires on targeted degraded copies:</strong> Confirming Proposition 5, <code>entry</code> increases targeted degraded-copy overtake rate at $n=20$ from $47.5\%$ to <strong>60.0%</strong>, even though it doubles global breakdown on MTEB Sprint ($8.7\% \to 18.3\%$) and resists all 25 corrupted-copy dummies on both Sprint and SemEval15 (where <code>plain</code> falls in <strong>3</strong> and <strong>23</strong> dummies, respectively).</li>
+</ul>
+
+<div class="table-col">
+  <div class="table-title">Table VI. Optimality, Stability ($n=50$), and Attack Success ($n=20, k\le 5$)</div>
+  <table>
+    <thead>
+      <tr><th>Rule</th><th>$\Omega$</th><th>Rev.</th><th>Degr.</th><th>Thr. (r)</th><th>Thr. (d)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>plain</code></td><td><strong>1.000</strong></td><td>87.7%</td><td>47.5%</td><td>50.8%</td><td>44.0%</td></tr>
+      <tr><td><code>pareto</code></td><td>0.804</td><td>14.0%</td><td><strong>0.0%</strong></td><td><strong>61.7%</strong></td><td><strong>63.0%</strong></td></tr>
+      <tr><td><code>entry</code></td><td>0.980</td><td>78.3%</td><td><strong>60.0%</strong></td><td>40.0%</td><td>48.0%</td></tr>
+      <tr><td><code>shrink0.5</code></td><td>0.980</td><td>75.3%</td><td>27.5%</td><td>36.7%</td><td>36.0%</td></tr>
+      <tr><td><code>shrink0.6</code></td><td>0.972*</td><td>60.0%*</td><td>—</td><td>—</td><td><strong>28.0%</strong></td></tr>
+      <tr><td><code>frozen-half</code></td><td>0.946</td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td></tr>
+      <tr><td><code>F1</code></td><td>0.948</td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td><td><strong>0.0%</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p style="font-size:8pt; color:#444; margin-top:-4pt;">*<code>shrink0.6</code> $\Omega$ and Rev. values from the $\lambda$-sweep ($n=40$, 120 trials).</p>
+
+<p>Table VII displays the pairwise Kendall-$\tau$ rank correlation matrix across all rules on MTEB SemEval15. Notice that <code>plain</code> is literally <em>equidistant</em> from $\mathrm{Pr}$ and $\mathrm{Re}$ ($\tau = +0.790$ with both), whereas <code>pareto</code> collapses almost entirely onto recall ($\tau = +0.970$ with $\mathrm{Re}$ vs. only $+0.610$ with $\mathrm{Pr}$). Meanwhile, <code>shrink0.6</code> preserves high agreement with both <code>plain</code> ($+0.967$) and <code>F1</code> ($+0.970$).</p>
+
+<div class="table-wide">
+  <div class="table-title">Table VII. Pairwise Kendall-$\tau$ Rank Correlation Matrix on MTEB SemEval15 ($n=262$)</div>
+  <table>
+    <thead>
+      <tr><th>Rule</th><th><code>Pr</code></th><th><code>Re</code></th><th><code>F1</code></th><th><code>plain</code></th><th><code>pareto</code></th><th><code>entry</code></th><th><code>shrink0.6</code></th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Pr</code></td><td>+1.000</td><td>+0.580</td><td>+0.853</td><td>+0.790</td><td>+0.610</td><td>+0.777</td><td>+0.823</td></tr>
+      <tr><td><code>Re</code></td><td>+0.580</td><td>+1.000</td><td>+0.727</td><td>+0.790</td><td><strong>+0.970</strong></td><td>+0.803</td><td>+0.757</td></tr>
+      <tr><td><code>F1</code></td><td>+0.853</td><td>+0.727</td><td>+1.000</td><td>+0.937</td><td>+0.757</td><td>+0.924</td><td>+0.970</td></tr>
+      <tr><td><code>plain</code></td><td><strong>+0.790</strong></td><td><strong>+0.790</strong></td><td>+0.937</td><td>+1.000</td><td>+0.820</td><td>+0.987</td><td>+0.967</td></tr>
+      <tr><td><code>pareto</code></td><td>+0.610</td><td><strong>+0.970</strong></td><td>+0.757</td><td>+0.820</td><td>+1.000</td><td>+0.833</td><td>+0.787</td></tr>
+      <tr><td><code>entry</code></td><td>+0.777</td><td>+0.803</td><td>+0.924</td><td>+0.987</td><td>+0.833</td><td>+1.000</td><td>+0.954</td></tr>
+      <tr><td><code>shrink0.6</code></td><td>+0.823</td><td>+0.757</td><td>+0.970</td><td>+0.967</td><td>+0.787</td><td>+0.954</td><td>+1.000</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>D. Shrinkage Phase Transition &amp; Full $\lambda$-Sweep</h3>
+<div class="figure-wide">
+  <img src="../results/winner_flip_and_shrink.png" alt="Winner-Flip Cost and Shrinkage Boundedness">
+  <div class="caption"><strong>Fig. 5.</strong> (a) Exact winner-flip cost ($k_{\mathrm{flip}}$) versus full breakdown ($k_{\mathrm{bd}}$) on four real leaderboards. (b) Empirical verification of Proposition 4 on MTEB Sprint under sybil flooding up to $k/n=5$: $\lambda \in \{0.3, 0.4\}$ explode past $10^{10}$, while $\lambda \ge 0.5$ remain bounded below the prior cap $\beta = 4$.</div>
+</div>
+
+<p>Table VIII quantitatively verifies Proposition 4 on MTEB Sprint (log-uniform prior on $\beta \in [0.25, 4.0]$). Crossing $\lambda = 0.5$ produces a dramatic $10^{10}\times$ drop in worst-case adversarial $\beta^*$—from $3.19 \times 10^{10}$ at $\lambda=0.4$ to $3.94$ at $\lambda=0.5$, and strictly below the closed-form theoretical caps for $\lambda = 0.6$ ($2.50 \le 2.52$) and $\lambda = 0.7$ ($1.80 \le 1.81$).</p>
+
+<div class="table-wide">
+  <div class="table-title">Table VIII. Proposition 4 Verification: Worst-Case $\beta^*$ Under Sybil Flooding (MTEB Sprint, Prior $\beta \in [0.25, 4.0]$)</div>
+  <table>
+    <thead>
+      <tr><th>$\lambda$</th><th>$k/n = 0.1$</th><th>$k/n = 0.5$</th><th>$k/n = 1.0$</th><th>$k/n = 2.0$</th><th>$k/n = 5.0$</th><th>Theoretical Bound</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>0.3</strong></td><td>1.83</td><td>$1.97 \times 10^{10}$</td><td>$2.29 \times 10^{10}$</td><td>$2.75 \times 10^{10}$</td><td>$5.35 \times 10^{10}$</td><td><strong>Unbounded</strong></td></tr>
+      <tr><td><strong>0.4</strong></td><td>1.61</td><td>$1.11 \times 10^{10}$</td><td>$1.92 \times 10^{10}$</td><td>$2.29 \times 10^{10}$</td><td>$3.19 \times 10^{10}$</td><td><strong>Unbounded</strong></td></tr>
+      <tr><td><strong>0.5</strong></td><td>1.45</td><td>2.81</td><td>3.40</td><td>3.75</td><td>3.94</td><td>Boundary $\beta &lt; 4.00$</td></tr>
+      <tr><td><strong>0.6</strong></td><td>1.32</td><td>2.03</td><td>2.28</td><td>2.42</td><td><strong>2.50</strong></td><td>$\beta \le \mathbf{2.52}$</td></tr>
+      <tr><td><strong>0.7</strong></td><td>1.22</td><td>1.59</td><td>1.71</td><td>1.77</td><td><strong>1.80</strong></td><td>$\beta \le \mathbf{1.81}$</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="figure-wide">
+  <img src="../results/fig_shrink_lambda_sweep.png" alt="Full Shrinkage Lambda Sweep">
+  <div class="caption"><strong>Fig. 6.</strong> Full shrinkage sweep across $\lambda \in [0,1]$. (a) Optimality $\Omega$ on four real leaderboards; CNN-CIFAR10, Sprint, and SemEval15 retain $\Omega &gt; 0.90$ across the bounded region $\lambda \in [0.5, 0.7]$. (b) Synthetic binormal ($n=40$, 120 trials) single-entry reversal probability drops steeply for $\lambda &gt; 0.7$ while mean optimality stays above $94\%$.</div>
+</div>
+
+<h2>VII. Practical Benchmark Governance Protocol</h2>
+<p>Based on our theoretical and empirical results, we recommend the following four-step governance protocol for organizers of precision–recall leaderboards:</p>
+<ol>
+  <li><strong>Pre-Register a Frozen Reference Pool (Primary Defense):</strong> Before opening a competition, curate a diverse, fixed pool of baseline models spanning the relevant precision–recall regime. Compute $\beta^*$ <em>once</em> on this pool, publish it transparently, and freeze it for all future submissions. This guarantees <strong>$0\%$ reversal rate</strong>, <strong>$0\%$ sybil attack surface</strong>, and $\approx 95\%$ optimality (Table VI).</li>
+  <li><strong>Enforce Submission Quotas &amp; Per-Team Deduplication:</strong> Never allow multiple checkpoints or operating thresholds of the same model to cast independent votes in $\beta^*$ estimation.</li>
+  <li><strong>Use Bounded Shrinkage ($\lambda &gt; 1/2$) When Updating:</strong> If a benchmark periodically recalibrates $\beta^*$ (e.g., annually), apply <code>shrink(λ)</code> with $\lambda \in [0.6, 0.8]$ and a domain-informed prior (Prop. 4, Fig. 6). Avoid $\lambda &lt; 0.5$ (unbounded) and avoid naive <code>pareto</code> filtering (recall collapse and threshold-sweep vulnerability).</li>
+  <li><strong>Always Audit with $k_{\mathrm{flip}}$ and Paired Bootstraps:</strong> Report the top-challenger swap threshold $\theta_{wc}^{1/2}$, exact $k_{\mathrm{flip}}$, and a paired test-image bootstrap CI for $\beta^*$ alongside any leaderboard claiming an “optimal” metric.</li>
+</ol>
+
+<h2>VIII. Limitations &amp; Threats to Validity</h2>
+<ul>
+  <li><strong>CIFAR-10 Grid Completeness &amp; Single Class:</strong> Our CNN leaderboard logs 18 of 54 planned configurations on one target class (“cat”). While we have already upgraded <code>train_cnn_grid.py</code> with <code>--save_preds</code> for true paired test-image bootstrapping, running the full 54-config grid on a GPU across multiple classes with different prevalences remains an important extension.</li>
+  <li><strong>MTEB Threshold Pre-Selection:</strong> As noted in Section V.A, MTEB’s $F_1$-optimal thresholds limit what can be inferred about $F_1$ optimality; adding un-tuned non-vision leaderboards (and extracting CDnet 2014’s 53 videos directly) will strengthen external validity.</li>
+  <li><strong>Stronger Adaptive Attacks:</strong> While we upgraded from random greedy search to a deterministic 150-point ROC curve sweep and exact closed-form sybil placement, optimizing multi-dummy threshold portfolios jointly via mixed-integer or black-box optimization could yield even tighter upper bounds on <code>entry</code> and <code>shrink(λ)</code>.</li>
+  <li><strong>Independent Bootstrap Approximation:</strong> Our reported CNN test-image CI ignores cross-classifier error correlation because earlier logs saved aggregate confusion counts rather than per-image predictions. Future runs with <code>--save_preds</code> eliminate this limitation.</li>
+</ul>
+
+<h2>IX. Conclusion</h2>
+<p>Piérard et al. [1] rightly cautioned that fixed $F_1$ is rarely the optimal ranking tradeoff between precision and recall. Our findings demonstrate the complementary hazard: <strong>adapting $\beta^*$ directly to a live leaderboard trades static suboptimality for dynamic instability and strategic vulnerability.</strong></p>
+<p>By formalizing the swap-point CDF isometry (Prop. 1), the tight single-entry reversal bound (Prop. 2), the sub-$30\%$ asymptotic breakdown point (Prop. 3), the sharp $\lambda = 1/2$ shrinkage phase transition (Prop. 4), and the degree-weighting vulnerability tradeoff (Prop. 5), we map out the complete optimality–stability–robustness trilemma. Real-world audits confirm verified winner flips with just <strong>1 dummy</strong> on CNN-CIFAR10, <strong>2 dummies</strong> on CADA-RRE, and <strong>3 dummies</strong> on the 282-model MTEB Sprint leaderboard—while revealing why both Pareto filtering and entry normalization can backfire under realistic attacks. Adopting a <em>frozen reference pool</em> (or bounded shrinkage with $\lambda &gt; 1/2$) gives benchmark designers a principled, provably safe path to meaningful precision–recall rankings.</p>
+
+<h2>Appendix A: Complete CNN-CIFAR10 Epoch Dynamics</h2>
+<div class="table-wide">
+  <div class="table-title">Table A1. Per-Epoch Statistics of the CNN-CIFAR10 Leaderboard (18 Configs, 10 Epochs, Cat vs. Rest)</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Epoch</th><th>$n$</th><th>$p$</th>
+        <th><code>plain</code> $\beta^*$</th><th><code>entry</code> $\beta^*$</th><th><code>shrink0.6</code> $\beta^*$</th>
+        <th>$F_1$ $\Omega$</th><th>$k_{\mathrm{bd}}$</th><th>$k_{\mathrm{flip}}$</th>
+        <th>$\tau(\text{plain}, F_1)$</th><th>$\tau(\text{plain}, \text{entry})$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>15</td><td>0.83</td><td>0.477</td><td>0.452</td><td>0.933</td><td>0.960</td><td>6</td><td><strong>1</strong></td><td>0.933</td><td>0.943</td></tr>
+      <tr><td>2</td><td>16</td><td>0.82</td><td>0.812</td><td>0.765</td><td>0.885</td><td>0.884</td><td>6</td><td>4</td><td>0.808</td><td>0.933</td></tr>
+      <tr><td>3</td><td>18</td><td>0.75</td><td>0.655</td><td>0.613</td><td>0.847</td><td>0.830</td><td>6</td><td><strong>1</strong></td><td>0.745</td><td>0.935</td></tr>
+      <tr><td>4</td><td>17</td><td>0.84</td><td>0.788</td><td>0.780</td><td>0.856</td><td>0.833</td><td>6</td><td><strong>1</strong></td><td><strong>0.721</strong></td><td>0.993</td></tr>
+      <tr><td>5</td><td>17</td><td>0.88</td><td>0.598</td><td>0.593</td><td>0.859</td><td>0.892</td><td>7</td><td><strong>1</strong></td><td>0.809</td><td>0.993</td></tr>
+      <tr><td>6</td><td>17</td><td>0.84</td><td>0.809</td><td>0.738</td><td>0.900</td><td>0.912</td><td>6</td><td>3</td><td>0.853</td><td>0.949</td></tr>
+      <tr><td>7</td><td>18</td><td>0.80</td><td>0.635</td><td>0.639</td><td>0.812</td><td>0.828</td><td>6</td><td><strong>1</strong></td><td><strong>0.725</strong></td><td>0.993</td></tr>
+      <tr><td>8</td><td>18</td><td>0.77</td><td>0.858</td><td>0.829</td><td>0.908</td><td>0.881</td><td>6</td><td>2</td><td>0.817</td><td>0.967</td></tr>
+      <tr><td>9</td><td>18</td><td>0.71</td><td>0.819</td><td>0.697</td><td>0.909</td><td>0.894</td><td>6</td><td>2</td><td>0.850</td><td>0.895</td></tr>
+      <tr><td>10</td><td>18</td><td>0.80</td><td>1.018</td><td>0.815</td><td>1.012</td><td>0.992</td><td>6</td><td><strong>1</strong></td><td>0.987</td><td>0.954</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>S. Piérard, A. Deliège, and M. Van Droogenbroeck, “What Is the Optimal Ranking Score Between Precision and Recall? We Can Always Find It and It Is Rarely $F_1$,” in <em>Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)</em>, pp. 9722–9731, 2026.</li>
+  <li>S. Piérard, A. Halin, A. Cioppa, A. Deliège, and M. Van Droogenbroeck, “Foundations of the Theory of Performance-Based Ranking,” in <em>Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)</em>, pp. 14293–14302, 2025.</li>
+  <li>P. A. Flach, “The Geometry of ROC Space: Understanding Machine Learning Metrics Through ROC Isometrics,” in <em>Proc. Int. Conf. Mach. Learn. (ICML)</em>, pp. 194–201, 2003.</li>
+  <li>M. G. Kendall, “A New Measure of Rank Correlation,” <em>Biometrika</em>, vol. 30, no. 1/2, pp. 81–93, 1938.</li>
+  <li>M. Ivantsits et al., “Cerebral Aneurysm Detection and Analysis Challenge 2020 (CADA),” in <em>Int. Workshop CADA</em>, Springer, pp. 3–17, 2021.</li>
+  <li>Embeddings Benchmark Contributors, “MTEB Evaluation Results Repository,” CC0 License, commit <code>2a9d4f403093148812f1e75b4bbef066f203639e</code>, 2025.</li>
+  <li>C. Goutte and E. Gaussier, “A Probabilistic Interpretation of Precision, Recall and F-Score, with Implication for Evaluation,” in <em>Proc. ECIR</em>, Springer, pp. 345–359, 2005.</li>
+  <li>P. J. Huber and E. M. Ronchetti, <em>Robust Statistics</em>, 2nd ed., Wiley, 2009.</li>
+  <li>P. J. Rousseeuw and A. M. Leroy, <em>Robust Regression and Outlier Detection</em>, Wiley, 1987.</li>
+  <li>C. A. E. Goodhart, “Problems of Monetary Management: The U.K. Experience,” in <em>Monetary Theory and Practice</em>, Palgrave, 1984.</li>
+  <li>C. Dwork, V. Feldman, M. Hardt, T. Pitassi, O. Reingold, and A. Roth, “The Reusable Holdout: Preserving Validity in Adaptive Data Analysis,” <em>Science</em>, vol. 349, no. 6248, pp. 636–638, 2015.</li>
+  <li>K. J. Arrow, <em>Social Choice and Individual Values</em>, 2nd ed., Yale University Press, 1963.</li>
+  <li>D. Powers, “Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness &amp; Correlation,” <em>J. Mach. Learn. Technol.</em>, vol. 2, no. 1, pp. 37–63, 2011.</li>
+  <li>P. Christen, D. J. Hand, and N. Kirielle, “A Review of the F-Measure: Its History, Properties, Criticism, and Alternatives,” <em>ACM Comput. Surv.</em>, vol. 56, no. 3, pp. 1–24, 2023.</li>
+</ol>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

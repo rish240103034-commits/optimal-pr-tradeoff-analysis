@@ -1,5 +1,9 @@
 # The Optimality–Stability–Robustness Trilemma of Optimal Precision–Recall Rankings
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Citation](https://img.shields.io/badge/citation-CITATION.cff-blue.svg)](CITATION.cff)
+
 Empirical and theoretical analysis extending Piérard, Deliège, & Van Droogenbroeck (CVPR 2026), *"What Is the Optimal Ranking Score Between Precision and Recall? We Can Always Find It and It Is Rarely $F_1$."*
 
 > **Core Finding:** Adapting $\beta^*$ to a leaderboard itself satisfies a sharp **optimality–stability–robustness trilemma**. Because every conflicting pair casts a vote for $\beta^*$, the unweighted pair-median rule is statistically unstable under new submissions, has an exact asymptotic breakdown point capped at $1 - 1/\sqrt{2} \approx 29.3\%$ (under 9% on sparse leaderboards like MTEB), and is vulnerable to strategic attacks using a runner-up's own degraded copies or threshold sweeps. Even naive defenses backfire: Pareto-front filtering stops off-front spam (0%) but *increases* threshold-sweep attack success (61.7% vs. 50.8%), and entry-normalized weighting raises the global breakdown point yet *increases* targeted degraded-copy attack success at $n=20$ (60.0% vs. 47.5%).
@@ -99,5 +103,7 @@ python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz
 
 ---
 
-## License
-Code in this repository is released under the [MIT License](LICENSE). Third-party datasets retain their respective licenses (MTEB: CC0).
+## Contributing & License
+This project is open source and **contributions are welcome!** See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) to get started, or open an issue using our [templates](.github/ISSUE_TEMPLATE/).
+
+Code in this repository is released under the [MIT License](LICENSE). Third-party datasets retain their respective licenses (MTEB: CC0). If you use this work in research, please use GitHub's **Cite this repository** button ([`CITATION.cff`](CITATION.cff)).

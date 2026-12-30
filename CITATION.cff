@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "The Optimality-Stability-Robustness Trilemma of Optimal Precision-Recall Rankings"
+message: "If you use this software or analysis, please cite it as below."
+type: software
+authors:
+  - given-names: Rishabh
+    family-names: Pandey
+    email: rishabhpandey0027@gmail.com
+repository-code: "https://github.com/rish240103034-commits/optimal-pr-tradeoff-analysis"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-30
+keywords:
+  - machine-learning
+  - precision-recall
+  - f1-score
+  - evaluation-metrics
+  - ranking
+  - robustness
+  - benchmarks
+references:
+  - type: conference-paper
+    title: "What Is the Optimal Ranking Score Between Precision and Recall? We Can Always Find It and It Is Rarely F1"
+    authors:
+      - given-names: Sébastien
+        family-names: Piérard
+      - given-names: Adrien
+        family-names: Deliège
+      - given-names: Marc
+        family-names: Van Droogenbroeck
+    collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2026

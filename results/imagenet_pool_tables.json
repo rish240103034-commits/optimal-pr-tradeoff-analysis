@@ -1,0 +1,95 @@
+[
+  {
+    "task": "springer",
+    "threshold": 0.3,
+    "n": 18,
+    "pi_pos": 0.10063694267515924,
+    "p": 0.0,
+    "m": 0,
+    "winner": "alexnet",
+    "beta_plain": 1.0,
+    "beta_entry": 1.0,
+    "beta_shrink06": 1.0,
+    "f1_opt": 1.0,
+    "entry_opt": 1.0,
+    "shrink06_opt": 1.0,
+    "ci_indep": [
+      1.0,
+      1.0
+    ],
+    "ci_paired": [
+      1.0,
+      1.0
+    ],
+    "ci_width_ratio": 1.0,
+    "k_bd": 0,
+    "bd_pct": 0.0,
+    "k_flip": -1,
+    "flip_pct": null,
+    "flip_challenger": -1,
+    "flip_dir": "none",
+    "real_softmax_flips": []
+  },
+  {
+    "task": "vehicles",
+    "threshold": 0.3,
+    "n": 18,
+    "pi_pos": 0.20585987261146496,
+    "p": 0.06535947712418301,
+    "m": 10,
+    "winner": "vit_b_16",
+    "beta_plain": 0.08025147197836152,
+    "beta_entry": 0.07333797383748969,
+    "beta_shrink06": 0.3966669215955715,
+    "f1_opt": 0.5,
+    "entry_opt": 0.9,
+    "shrink06_opt": 0.5,
+    "ci_indep": [
+      0.06922216373650474,
+      0.1590067962218738
+    ],
+    "ci_paired": [
+      0.07221594532872477,
+      0.15044690431483634
+    ],
+    "ci_width_ratio": 0.8713179173380229,
+    "k_bd": 1,
+    "bd_pct": 5.2631578947368425,
+    "k_flip": -1,
+    "flip_pct": null,
+    "flip_challenger": -1,
+    "flip_dir": "none",
+    "real_softmax_flips": []
+  },
+  {
+    "task": "manmade",
+    "threshold": 0.5,
+    "n": 18,
+    "pi_pos": 0.7014012738853503,
+    "p": 0.0196078431372549,
+    "m": 3,
+    "winner": "vit_b_16",
+    "beta_plain": 0.0224585134624275,
+    "beta_entry": 0.0224585134624275,
+    "beta_shrink06": 0.3966669215955715,
+    "f1_opt": 0.5,
+    "entry_opt": 0.8333333333333333,
+    "shrink06_opt": 0.5,
+    "ci_indep": [
+      0.020117615677997965,
+      0.04337856868293293
+    ],
+    "ci_paired": [
+      0.02103530396281953,
+      0.04427187474746097
+    ],
+    "ci_width_ratio": 0.9989517961586375,
+    "k_bd": 1,
+    "bd_pct": 5.2631578947368425,
+    "k_flip": -1,
+    "flip_pct": null,
+    "flip_challenger": -1,
+    "flip_dir": "none",
+    "real_softmax_flips": []
+  }
+]

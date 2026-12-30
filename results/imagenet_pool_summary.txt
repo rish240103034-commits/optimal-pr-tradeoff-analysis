@@ -1,0 +1,18 @@
+
+[springer] pi+=0.10 n=18 p=0.00 thr=0.3 winner=alexnet
+   beta*: plain=1.000 | entry=1.000 | shrink0.6=1.000
+   opt  : F1=1.000 | entry=1.000 | shrink0.6=1.000
+   CI   : indep=[1.000,1.000] vs PAIRED=[1.000,1.000] (1.00x)
+   atk  : k_bd=0 (0.0%) | k_flip=-1 (#-1 none) | real_softmax_flips=[]
+
+[vehicles] pi+=0.21 n=18 p=0.07 thr=0.3 winner=vit_b_16
+   beta*: plain=0.080 | entry=0.073 | shrink0.6=0.397
+   opt  : F1=0.500 | entry=0.900 | shrink0.6=0.500
+   CI   : indep=[0.069,0.159] vs PAIRED=[0.072,0.150] (0.87x)
+   atk  : k_bd=1 (5.3%) | k_flip=-1 (#-1 none) | real_softmax_flips=[]
+
+[manmade] pi+=0.70 n=18 p=0.02 thr=0.5 winner=vit_b_16
+   beta*: plain=0.022 | entry=0.022 | shrink0.6=0.397
+   opt  : F1=0.500 | entry=0.833 | shrink0.6=0.500
+   CI   : indep=[0.020,0.043] vs PAIRED=[0.021,0.044] (1.00x)
+   atk  : k_bd=1 (5.3%) | k_flip=-1 (#-1 none) | real_softmax_flips=[]

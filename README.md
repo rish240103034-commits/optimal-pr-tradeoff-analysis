@@ -24,6 +24,7 @@ optimal-pr-tradeoff-analysis/
 │   ├── extended_research.py      # Prevalence, scaling, CNN epochs, lambda sweep, & tau matrix
 │   ├── deep_research.py          # Real multi-checkpoint attack, dominated paradox, transfer, & estimators
 │   ├── run_multiclass_cifar.py   # 3 additional CIFAR-10 vision tasks (auto, airsea, animals) + real-logit attack
+│   ├── run_imagenet_pool.py      # 18 pretrained ImageNet-1K models (ConvNeXt, Swin-T, ViT-B/16) on Imagenette2-160
 │   ├── joint_attack.py           # Joint multi-dummy coordinate-ascent optimization attack vs. greedy
 │   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
 │   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
@@ -56,7 +57,12 @@ optimal-pr-tradeoff-analysis/
 │   ├── fig_multiclass_vision.png # 4-task vision comparison, paired CI ratios, k_bd vs k_flip
 │   ├── joint_attack_summary.txt  # Full output of joint_attack.py
 │   ├── joint_attack_tables.json  # Machine-readable greedy vs joint attack results
-│   └── fig_joint_attack.png      # Greedy vs joint coordinate-ascent attack bar chart
+│   ├── fig_joint_attack.png      # Greedy vs joint coordinate-ascent attack bar chart
+│   ├── imagenet_pool_runs.csv    # 18 pretrained ImageNet-1K models across springer, vehicles, manmade
+│   ├── imagenet_pool_summary.txt # Full output of run_imagenet_pool.py
+│   ├── imagenet_pool_tables.json # Machine-readable ImageNet-18 results
+│   ├── imagenet_threshold_sweep.json # Threshold-sweep conflict collapse data
+│   └── fig_imagenet_modern_vision.png # Strong-model paradox: conflict collapse & k_bd = 1-3
 ├── paper/
 │   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 13-page IEEE manuscript (MANIT Bhopal)
 │   ├── paper_full.html           # Full 13-page HTML/KaTeX source
@@ -126,6 +132,15 @@ See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal 
 
 - **Joint coordinate ascent (`joint_attack.py`, 200 trials, 95% Wilson CIs):** Joint optimization adds only `+1` to `+5` wins out of 200 over greedy (`plain`: `46.0% [39.2%, 52.9%]`, `entry`: `39.5% [33.0%, 46.4%]`, `shrink0.5`: `30.0% [24.1%, 36.7%]`). With non-overlapping 95% CIs, `pareto` (**`66.0% [59.2%, 72.2%]`**) is significantly *worse* than `plain`, and `shrink0.6` (**`27.5% [21.8%, 34.1%]`**) is significantly *better* than both.
 
+### Modern Pretrained ImageNet-1K Pool (The Strong-Model Paradox)
+
+![Modern Pretrained ImageNet-18 Pool](results/fig_imagenet_modern_vision.png)
+
+Evaluating **18 pretrained ImageNet-1K architectures** (`AlexNet`, `ResNet-18/34/50`, `DenseNet-121`, `MobileNetV2/V3`, `EfficientNet-B0/B1`, `RegNet`, `ConvNeXt-Tiny`, `Swin-T`, `ViT-B/16`) on **3,925 real ImageNet validation images** (Imagenette2-160) uncovers **the strong-model paradox**:
+- High inter-model consensus collapses conflict share to $p \in [0.00, 0.275]$ (zero conflicts on `springer` for all thresholds $\ge 0.05$).
+- Where conflicts persist, $\beta^*$ plunges to `0.022–0.261` ($F_1$ optimality hits its theoretical floor **`0.500`**).
+- Directly confirming **Corollary 1**, just **1 single dummy (`5.3%`)** breaks the entire 18-model ImageNet leaderboard on both `vehicles` (`thr=0.30`, `p=0.065`) and `manmade` (`thr=0.50`, `p=0.020`).
+
 ---
 
 ## Setup & Reproduction
@@ -163,7 +178,10 @@ python code/joint_attack.py
 # 10. (GPU recommended) Run 3 additional CIFAR-10 binary vision tasks with 100% paired predictions
 python code/run_multiclass_cifar.py --epochs 8 --n_configs 18
 
-# 11. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
+# 11. (GPU recommended) Run 18 modern pretrained ImageNet-1K models on Imagenette2-160
+python code/run_imagenet_pool.py
+
+# 12. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
 pip install torch
 python code/train_cnn_grid.py --epochs 10 --max_configs 54 --save_preds results/preds.npz
 python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz

@@ -1,5 +1,6 @@
 # Large datasets & raw downloaded files (reproducible via scripts)
 data/cifar/
+data/imagenette/
 data/CADA-RRE.json
 *.tar.gz
 *.npz

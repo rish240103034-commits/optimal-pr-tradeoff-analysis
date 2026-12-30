@@ -38,6 +38,9 @@ optimal-pr-tradeoff-analysis/
 │   ├── cnn_runs.csv              # 18 CNN configs × 10 epochs on CIFAR-10 (cat vs. rest)
 │   ├── cnn_summary.txt           # Epoch-10 analysis and epoch-drift summary
 │   └── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
+├── paper/
+│   ├── main.tex                  # Submission-ready IEEE conference LaTeX manuscript (MANIT Bhopal)
+│   └── references.bib            # Verified BibTeX references
 ├── docs/
 │   └── paper_strengthening.md    # Formal propositions, proof sketches, tables, & next steps
 ├── requirements.txt

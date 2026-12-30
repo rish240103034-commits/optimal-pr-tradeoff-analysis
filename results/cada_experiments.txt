@@ -1,0 +1,48 @@
+PS D:\Manit Internship\optimal_tradeoff_pack\pack> curl.exe -L -o .\data\CADA-RRE.json "https://raw.githubusercontent.com/pierard/cvpr-2026-optimal-tradeoff-precision-recall/main/data/CADA-RRE.json"
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100   7003 100   7003   0      0  10844      0                              0
+PS D:\Manit Internship\optimal_tradeoff_pack\pack> Get-Item .\data\CADA-RRE.json
+
+
+    Directory: D:\Manit Internship\optimal_tradeoff_pack\pack\data
+
+
+Mode                 LastWriteTime         Length Name                                                               
+----                 -------------         ------ ----                                                               
+-a----        24-12-2026     21:21           7003 CADA-RRE.json                                                      
+
+
+PS D:\Manit Internship\optimal_tradeoff_pack\pack> python code/experiments.py data/CADA-RRE.json
+== E2 adding one entry
+uniform 10 any 0.26 meanfrac 0.0068 p99 0.044 winner 0.040
+uniform 20 any 0.45 meanfrac 0.0036 p99 0.021 winner 0.022
+uniform 50 any 0.71 meanfrac 0.0015 p99 0.008 winner 0.012
+uniform 100 any 0.81 meanfrac 0.0007 p99 0.005 winner 0.003
+binormal 10 any 0.53 meanfrac 0.0185 p99 0.089 winner 0.052
+binormal 20 any 0.72 meanfrac 0.0111 p99 0.047 winner 0.040
+binormal 50 any 0.88 meanfrac 0.0044 p99 0.018 winner 0.016
+binormal 100 any 0.93 meanfrac 0.0022 p99 0.009 winner 0.004
+bound violations 0
+== E3 runner-up adds k dummies to overtake the winner (greedy, 200 candidates)
+median (paper) degraded {1: 0.205, 3: 0.41, 5: 0.54}
+median (paper) thresholds {1: 0.145, 3: 0.395, 5: 0.515}
+Pareto-front median degraded {1: 0.0, 3: 0.0, 5: 0.0}
+Pareto-front median thresholds {1: 0.525, 3: 0.66, 5: 0.675}
+== E4 cost and stability of alternatives
+20 paper optimality 0.998 (p5 0.995) reversal 0.68
+20 pareto optimality 0.817 (p5 0.597) reversal 0.21
+20 frozen-half optimality 0.904 (p5 0.774) reversal 0.00
+20 F1 optimality 0.912 (p5 0.783) reversal 0.00
+50 paper optimality 1.000 (p5 0.999) reversal 0.86
+50 pareto optimality 0.813 (p5 0.616) reversal 0.14
+50 frozen-half optimality 0.943 (p5 0.866) reversal 0.00
+50 F1 optimality 0.947 (p5 0.871) reversal 0.00
+== E1 CADA-RRE: beta* 0.4264014327112209 swapping pairs 43
+resampling methods, beta 95% interval [0.30151134 0.75878691]
+resampling test cases, beta 95% interval [0.31622777 0.75596324] mean reversed pairs 0.045625396825396826
+leave-one-out beta range [0.42640143 0.46056619] max reversed pairs 0
+CADA paper 0.4264014327112209 0.9883720930232558 front 3
+CADA pareto 0.30151134457776363 0.7093023255813953 front 3
+CADA F1 1.0 0.6627906976744187 front 3
+PS D:\Manit Internship\optimal_tradeoff_pack\pack> 

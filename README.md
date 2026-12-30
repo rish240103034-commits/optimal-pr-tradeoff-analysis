@@ -1,0 +1,103 @@
+# The Optimality–Stability–Robustness Trilemma of Optimal Precision–Recall Rankings
+
+Empirical and theoretical analysis extending Piérard, Deliège, & Van Droogenbroeck (CVPR 2026), *"What Is the Optimal Ranking Score Between Precision and Recall? We Can Always Find It and It Is Rarely $F_1$."*
+
+> **Core Finding:** Adapting $\beta^*$ to a leaderboard itself satisfies a sharp **optimality–stability–robustness trilemma**. Because every conflicting pair casts a vote for $\beta^*$, the unweighted pair-median rule is statistically unstable under new submissions, has an exact asymptotic breakdown point capped at $1 - 1/\sqrt{2} \approx 29.3\%$ (under 9% on sparse leaderboards like MTEB), and is vulnerable to strategic attacks using a runner-up's own degraded copies or threshold sweeps. Even naive defenses backfire: Pareto-front filtering stops off-front spam (0%) but *increases* threshold-sweep attack success (61.7% vs. 50.8%), and entry-normalized weighting raises the global breakdown point yet *increases* targeted degraded-copy attack success at $n=20$ (60.0% vs. 47.5%).
+
+![Optimality–Stability–Robustness Trilemma](results/hero_trilemma.png)
+
+---
+
+## Repository Structure
+
+```text
+optimal-pr-tradeoff-analysis/
+├── code/
+│   ├── tradeoff_experiments.py   # MTEB: structure (isometry), breakdown, and attack
+│   ├── experiments.py            # CADA-RRE reproduction + E1–E4 synthetic experiments
+│   ├── unified_eval.py           # Unified 6-rule benchmark & hero trilemma figure
+│   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
+│   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
+│   ├── extract_mteb.py           # Rebuild MTEB CSV from embeddings-benchmark/results (CC0)
+│   └── download_cada.sh          # Fetch CADA-RRE.json from the upstream CVPR 2026 repo
+├── data/
+│   └── mteb_pair_precision_recall.csv   # 823 models across 3 MTEB text-pair tasks (CC0)
+├── results/
+│   ├── hero_trilemma.png         # 3-panel Optimality–Stability–Robustness figure
+│   ├── unified_table.csv         # Cross-leaderboard rule comparison table
+│   ├── unified_summary.txt       # Full output of unified_eval.py
+│   ├── cada_experiments.txt      # CADA-RRE (E1) + synthetic (E2–E4) outputs
+│   ├── cnn_runs.csv              # 18 CNN configs × 10 epochs on CIFAR-10 (cat vs. rest)
+│   ├── cnn_summary.txt           # Epoch-10 analysis and epoch-drift summary
+│   └── cnn_leaderboard.png       # CNN PR scatter + optimal beta* vs. epoch
+├── docs/
+│   └── paper_strengthening.md    # Formal propositions, proof sketches, tables, & next steps
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Key Results Summary
+
+### Real Leaderboards: Optimality & Breakdown Point
+
+| Leaderboard | $n$ | Conflict $p$ | Breakdown `plain` ($k$, %) | Limit $1-\frac{1}{\sqrt{1+p}}$ | Breakdown `entry` ($k$, %) | `plain` $\beta^*$ ($\Omega$) | `pareto` $\beta^*$ ($\Omega$) | `shrink0.5` $\beta^*$ ($\Omega$) | `F1` ($\Omega$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CADA-RRE** | 15 | 0.41 | 3 (**16.7%**) | 15.8% | 5 (25.0%) | 0.426 (0.988) | 0.302 (0.709) | 0.603 (0.826) | 1.000 (0.663) |
+| **CNN-CIFAR10 (ep10)** | 18 | 0.80 | 6 (**25.0%**) | 25.4% | 7 (28.0%) | 1.018 (1.000) | 1.260 (0.861) | 1.012 (0.992) | 1.000 (0.992) |
+| **MTEB Sprint** | 282 | 0.20 | 27 (**8.7%**) | 8.7% | 63 (18.3%) | 0.851 (1.000) | 0.813 (0.977) | 0.911 (0.967) | 1.000 (0.921) |
+| **MTEB SemEval15** | 262 | 0.21 | 27 (**9.3%**) | 9.1% | 61 (18.9%) | 1.351 (1.000) | 4.415 (0.571) | 1.190 (0.937) | 1.000 (0.851) |
+| **MTEB URLCorpus** | 279 | 0.31 | 41 (**12.8%**) | 12.7% | 71 (20.3%) | 1.031 (1.000) | 5.659 (0.525) | 1.018 (0.993) | 1.000 (0.983) |
+
+### Optimality vs. Stability vs. Strategic Attack (Synthetic Binormal)
+
+| Rule | Mean $\Omega$ ($n=50$) | Reversal Prob. ($n=50$, 1 new entry) | Attack: Degraded ($k \le 5$) | Attack: Threshold Sweeps ($k \le 5$) |
+| :--- | :---: | :---: | :---: | :---: |
+| `plain` (Piérard et al.) | **1.000** | 87.7% | 47.5% | 50.8% |
+| `pareto` (Pareto-front median) | 0.804 | 14.0% | **0.0%** | **61.7%** |
+| `entry` ($w_{ij} = 1/(d_i d_j)$) | 0.980 | 78.3% | **60.0%** | 40.0% |
+| `shrink0.5` (prior-shrunk) | 0.980 | 75.3% | 27.5% | 36.7% |
+| `frozen-half` (fixed ref. pool) | 0.946 | **0.0%** | **0.0%** | **0.0%** |
+| `F1` (fixed $\beta=1$) | 0.948 | **0.0%** | **0.0%** | **0.0%** |
+
+See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal propositions (isometry, single-entry reversal bound, exact breakdown point), proof sketches, and extended analysis.
+
+---
+
+## Setup & Reproduction
+
+```bash
+# 1. Install core dependencies
+pip install -r requirements.txt
+
+# 2. Fetch CADA-RRE.json (not bundled; upstream repo has no explicit license)
+sh code/download_cada.sh
+
+# 3. Reproduce CADA-RRE & synthetic E1–E4 experiments
+python code/experiments.py data/CADA-RRE.json
+
+# 4. Reproduce MTEB structure, breakdown, and attack experiments
+python code/tradeoff_experiments.py data/mteb_pair_precision_recall.csv structure
+python code/tradeoff_experiments.py data/mteb_pair_precision_recall.csv breakdown
+python code/tradeoff_experiments.py data/mteb_pair_precision_recall.csv attack
+
+# 5. Reproduce the unified benchmark, summary tables, and hero figure
+python code/unified_eval.py
+
+# 6. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
+pip install torch
+python code/train_cnn_grid.py --epochs 10 --max_configs 54 --save_preds results/preds.npz
+python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz
+```
+
+### Conventions & Data Caveats
+- Coordinates: $x = \text{FP}/\text{TP} = (1-\text{Pr})/\text{Pr}$, $y = \text{FN}/\text{TP} = (1-\text{Re})/\text{Re}$. $F_\beta$ ranks by $x + \beta^2 y$ (smaller is better). Entries with $\text{TP} = 0$ are dropped.
+- **MTEB Caveat:** `mteb_pair_precision_recall.csv` (sourced from [`embeddings-benchmark/results`](https://github.com/embeddings-benchmark/results), CC0, commit `2a9d4f4`) reports precision and recall at each model's own $F_1$-optimal threshold. Use it as a *structural and adversarial stress test*, not as evidence about whether $F_1$ is optimal on un-tuned leaderboards.
+- **CADA-RRE:** Fetched via `code/download_cada.sh` from [`pierard/cvpr-2026-optimal-tradeoff-precision-recall`](https://github.com/pierard/cvpr-2026-optimal-tradeoff-precision-recall).
+
+---
+
+## License
+Code in this repository is released under the [MIT License](LICENSE). Third-party datasets retain their respective licenses (MTEB: CC0).

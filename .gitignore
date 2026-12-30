@@ -1,0 +1,19 @@
+# Large datasets & raw downloaded files (reproducible via scripts)
+data/cifar/
+data/CADA-RRE.json
+*.tar.gz
+*.npz
+*.zip
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

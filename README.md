@@ -23,6 +23,8 @@ optimal-pr-tradeoff-analysis/
 │   ├── adaptive_attack.py        # Exact winner-flip cost, deterministic sweeps, & shrink phase transition
 │   ├── extended_research.py      # Prevalence, scaling, CNN epochs, lambda sweep, & tau matrix
 │   ├── deep_research.py          # Real multi-checkpoint attack, dominated paradox, transfer, & estimators
+│   ├── run_multiclass_cifar.py   # 3 additional CIFAR-10 vision tasks (auto, airsea, animals) + real-logit attack
+│   ├── joint_attack.py           # Joint multi-dummy coordinate-ascent optimization attack vs. greedy
 │   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
 │   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
 │   ├── extract_mteb.py           # Rebuild MTEB CSV from embeddings-benchmark/results (CC0)
@@ -47,7 +49,14 @@ optimal-pr-tradeoff-analysis/
 │   ├── fig_cnn_epoch_dynamics.png# Per-epoch beta* and winner-flip cost on CNN-CIFAR10
 │   ├── deep_summary.txt          # Full output of deep_research.py
 │   ├── deep_tables.json          # Machine-readable deep research results
-│   └── fig_deep_insights.png     # Dominated paradox, transfer & estimator shootout
+│   ├── fig_deep_insights.png     # Dominated paradox, transfer & estimator shootout
+│   ├── multiclass_runs.csv       # 54 additional GPU CNNs across auto, airsea, and animals
+│   ├── multiclass_summary.txt    # Full output of run_multiclass_cifar.py
+│   ├── multiclass_tables.json    # Machine-readable multi-task vision results
+│   ├── fig_multiclass_vision.png # 4-task vision comparison, paired CI ratios, k_bd vs k_flip
+│   ├── joint_attack_summary.txt  # Full output of joint_attack.py
+│   ├── joint_attack_tables.json  # Machine-readable greedy vs joint attack results
+│   └── fig_joint_attack.png      # Greedy vs joint coordinate-ascent attack bar chart
 ├── paper/
 │   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 13-page IEEE manuscript (MANIT Bhopal)
 │   ├── paper_full.html           # Full 13-page HTML/KaTeX source
@@ -102,6 +111,21 @@ See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal 
 - **Cross-Generation Transfer:** Static frozen $\beta^*$ decays as future models improve ($0.902 \to 0.567$), whereas live bounded shrinkage (`shrink0.6`) beats both frozen $\beta^*$ and $F_1$ across every generation.
 - **Estimator Shootout ($2\times$ sybil flood):** `trimmed10`, `trimmed25`, `log-mean`, and `entry` all blow up past $3 \times 10^{10}$, while `clip-log-mean` (`3.853`), `shrink0.5` (`3.784`), and `shrink0.6` (`2.428`) stay strictly bounded below $\beta = 4$.
 
+### Multi-Task Real Vision Benchmark (108 RTX 2050 CNNs) & Joint Attack
+
+![Multi-Task Real Vision Benchmark](results/fig_multiclass_vision.png)
+
+| Task (Classes) | $\pi_+$ | $n$ | $p$ | `plain` $\beta^*$ | $F_1$ $\Omega$ | `shrink0.6` $\Omega$ | Paired / Indep. CI | $k_{\text{bd}}$ (%) | $k_{\text{flip}}$ (%) | Real-Logit Attack |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`cat`** ({3}, hard) | 0.10 | 54 | 0.77 | 0.953 | 0.982 | **0.992** | **1.47×** (36*) | 18 (25.0%) | 6 (10.0%) | — |
+| **`auto`** ({1}, easy) | 0.10 | 18 | 0.71 | **1.424** | 0.815 | **0.898** | **1.18×** | 6 (25.0%) | 2 (10.0%) | none |
+| **`airsea`** ({0,8}) | 0.20 | 18 | 0.74 | **1.719** | 0.739 | **0.845** | 0.95× | 6 (25.0%) | 3 (14.3%) | none |
+| **`animals`** ({2–7}) | 0.60 | 18 | 0.83 | **0.470** | 0.665 | **0.831** | 0.92× | 7 (28.0%) | **1 (5.3%)** | **#3 beats #1!** |
+
+![Greedy vs. Joint Coordinate-Ascent Optimization Attack](results/fig_joint_attack.png)
+
+- **Joint coordinate ascent (`joint_attack.py`)** raises `entry`'s threshold-sweep overtake rate from `45% → 50%` and `shrink0.6`'s from `20% → 22%`, while `pareto` stays worst at **`70%`**.
+
 ---
 
 ## Setup & Reproduction
@@ -133,7 +157,13 @@ python code/extended_research.py
 # 8. Reproduce real multi-checkpoint attack, dominated paradox, transfer, & estimator shootout
 python code/deep_research.py
 
-# 9. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
+# 9. Reproduce joint multi-dummy coordinate-ascent optimization attack
+python code/joint_attack.py
+
+# 10. (GPU recommended) Run 3 additional CIFAR-10 binary vision tasks with 100% paired predictions
+python code/run_multiclass_cifar.py --epochs 8 --n_configs 18
+
+# 11. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
 pip install torch
 python code/train_cnn_grid.py --epochs 10 --max_configs 54 --save_preds results/preds.npz
 python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz

@@ -1,0 +1,12 @@
+
+=== TRAINING TASK: auto (classes=[1], pi+=0.10) ===
+[auto] done in 355s | n=18 p=0.71 | beta*=1.424 F1_opt=0.815 shrink06_opt=0.898 | CI indep=[1.333,1.532] vs PAIRED=[1.304,1.539] (1.18x) | k_bd=6 (25.0%) k_flip=2 (#2 low)
+   REAL-LOGIT multi-threshold attack winners: none
+
+=== TRAINING TASK: airsea (classes=[0, 8], pi+=0.20) ===
+[airsea] done in 353s | n=18 p=0.74 | beta*=1.719 F1_opt=0.739 shrink06_opt=0.845 | CI indep=[1.605,1.940] vs PAIRED=[1.615,1.934] (0.95x) | k_bd=6 (25.0%) k_flip=3 (#2 low)
+   REAL-LOGIT multi-threshold attack winners: none
+
+=== TRAINING TASK: animals (classes=[2, 3, 4, 5, 6, 7], pi+=0.60) ===
+[animals] done in 348s | n=18 p=0.83 | beta*=0.470 F1_opt=0.665 shrink06_opt=0.831 | CI indep=[0.461,0.544] vs PAIRED=[0.456,0.533] (0.92x) | k_bd=7 (28.0%) k_flip=1 (#2 low)
+   REAL-LOGIT multi-threshold attack winners: [{'rank': 3, 'added': 10, 'beta_after': 0.43883168866548616, 'beat_winner': True}]

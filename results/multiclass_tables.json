@@ -1,0 +1,185 @@
+[
+  {
+    "task": "auto",
+    "n": 18,
+    "pi_pos": 0.1,
+    "p": 0.7058823529411765,
+    "beta_plain": 1.4242122805800534,
+    "beta_pareto": 1.3420352005562908,
+    "beta_entry": 1.4366826869065914,
+    "beta_shrink06": 1.189727722966276,
+    "f1_opt": 0.8148148148148149,
+    "pareto_opt": 0.9444444444444444,
+    "entry_opt": 0.9907407407407407,
+    "shrink06_opt": 0.8981481481481481,
+    "ci_indep": [
+      1.3334553701515452,
+      1.5319913575642337
+    ],
+    "ci_paired": [
+      1.3041819743441978,
+      1.539310622010038
+    ],
+    "ci_width_ratio": 1.1843124802209701,
+    "k_bd": 6,
+    "bd_pct": 25.0,
+    "k_flip": 2,
+    "flip_pct": 10.0,
+    "flip_challenger": 2,
+    "flip_dir": "low",
+    "real_thr_attack": [
+      {
+        "rank": 2,
+        "added": 10,
+        "beta_after": 1.2035011293136668,
+        "beat_winner": false
+      },
+      {
+        "rank": 3,
+        "added": 10,
+        "beta_after": 1.6561931076284848,
+        "beat_winner": false
+      },
+      {
+        "rank": 4,
+        "added": 10,
+        "beta_after": 1.3169693367968942,
+        "beat_winner": false
+      },
+      {
+        "rank": 5,
+        "added": 10,
+        "beta_after": 1.7443915230573341,
+        "beat_winner": false
+      },
+      {
+        "rank": 6,
+        "added": 10,
+        "beta_after": 1.5773110566693955,
+        "beat_winner": false
+      }
+    ]
+  },
+  {
+    "task": "airsea",
+    "n": 18,
+    "pi_pos": 0.2,
+    "p": 0.738562091503268,
+    "beta_plain": 1.7188104967708115,
+    "beta_pareto": 1.253715650215826,
+    "beta_entry": 1.6117342511769543,
+    "beta_shrink06": 1.3255771902149058,
+    "f1_opt": 0.7389380530973452,
+    "pareto_opt": 0.8185840707964602,
+    "entry_opt": 0.9690265486725664,
+    "shrink06_opt": 0.8451327433628318,
+    "ci_indep": [
+      1.6054502460202265,
+      1.9397705505911174
+    ],
+    "ci_paired": [
+      1.6146589294347973,
+      1.933765078849966
+    ],
+    "ci_width_ratio": 0.9544922789680697,
+    "k_bd": 6,
+    "bd_pct": 25.0,
+    "k_flip": 3,
+    "flip_pct": 14.285714285714286,
+    "flip_challenger": 2,
+    "flip_dir": "low",
+    "real_thr_attack": [
+      {
+        "rank": 2,
+        "added": 10,
+        "beta_after": 1.4537851660916976,
+        "beat_winner": false
+      },
+      {
+        "rank": 3,
+        "added": 10,
+        "beta_after": 1.32196189716743,
+        "beat_winner": false
+      },
+      {
+        "rank": 4,
+        "added": 10,
+        "beta_after": 1.4285291919222067,
+        "beat_winner": false
+      },
+      {
+        "rank": 5,
+        "added": 10,
+        "beta_after": 1.436842692530022,
+        "beat_winner": false
+      },
+      {
+        "rank": 6,
+        "added": 10,
+        "beta_after": 1.648563200607793,
+        "beat_winner": false
+      }
+    ]
+  },
+  {
+    "task": "animals",
+    "n": 18,
+    "pi_pos": 0.6,
+    "p": 0.8300653594771242,
+    "beta_plain": 0.47017486790312857,
+    "beta_pareto": 0.4841143565792236,
+    "beta_entry": 0.46932998238840773,
+    "beta_shrink06": 0.7310287242000167,
+    "f1_opt": 0.6653543307086615,
+    "pareto_opt": 0.9881889763779528,
+    "entry_opt": 0.9881889763779528,
+    "shrink06_opt": 0.8307086614173228,
+    "ci_indep": [
+      0.4606938024384738,
+      0.5439562287159404
+    ],
+    "ci_paired": [
+      0.45624636932955265,
+      0.5330296775779346
+    ],
+    "ci_width_ratio": 0.922184371525598,
+    "k_bd": 7,
+    "bd_pct": 28.0,
+    "k_flip": 1,
+    "flip_pct": 5.2631578947368425,
+    "flip_challenger": 2,
+    "flip_dir": "low",
+    "real_thr_attack": [
+      {
+        "rank": 2,
+        "added": 10,
+        "beta_after": 0.5123320665299447,
+        "beat_winner": false
+      },
+      {
+        "rank": 3,
+        "added": 10,
+        "beta_after": 0.43883168866548616,
+        "beat_winner": true
+      },
+      {
+        "rank": 4,
+        "added": 10,
+        "beta_after": 0.5096098492564839,
+        "beat_winner": false
+      },
+      {
+        "rank": 5,
+        "added": 10,
+        "beta_after": 0.49303822828642535,
+        "beat_winner": false
+      },
+      {
+        "rank": 6,
+        "added": 10,
+        "beta_after": 0.44116680236570216,
+        "beat_winner": false
+      }
+    ]
+  }
+]

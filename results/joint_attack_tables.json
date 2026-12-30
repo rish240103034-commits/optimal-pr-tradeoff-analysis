@@ -1,0 +1,22 @@
+{
+  "plain": {
+    "greedy": 0.4166666666666667,
+    "joint_ca": 0.4166666666666667
+  },
+  "pareto": {
+    "greedy": 0.7,
+    "joint_ca": 0.7
+  },
+  "entry": {
+    "greedy": 0.45,
+    "joint_ca": 0.5
+  },
+  "shrink0.5": {
+    "greedy": 0.4,
+    "joint_ca": 0.4
+  },
+  "shrink0.6": {
+    "greedy": 0.2,
+    "joint_ca": 0.21666666666666667
+  }
+}

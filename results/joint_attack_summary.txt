@@ -1,0 +1,6 @@
+=== JOINT COORDINATE-ASCENT vs GREEDY THRESHOLD-SWEEP ATTACK (n=20, k=5, 60 TRIALS, 80 ROC PTS) ===
+   plain      | greedy=0.417 | joint_coord_ascent=0.417 (+0.000)
+   pareto     | greedy=0.700 | joint_coord_ascent=0.700 (+0.000)
+   entry      | greedy=0.450 | joint_coord_ascent=0.500 (+0.050)
+   shrink0.5  | greedy=0.400 | joint_coord_ascent=0.400 (+0.000)
+   shrink0.6  | greedy=0.200 | joint_coord_ascent=0.217 (+0.017)

@@ -301,7 +301,7 @@ def main():
     t_names = ["cat (54)", "auto (18)", "airsea (18)", "animals (18)"]
     b_stars = [0.953] + [r["beta_plain"] for r in summaries]
     f1_opts = [0.982] + [r["f1_opt"] for r in summaries]
-    sh_opts = [0.992] + [r["shrink06_opt"] for r in summaries]
+    sh_opts = [0.991] + [r["shrink06_opt"] for r in summaries]
     x = np.arange(len(t_names))
     w = 0.28
     ax[0].bar(x - w/2, f1_opts, w, label=r"$F_1$ optimality $\Omega$", color="#7f7f7f", edgecolor="k", lw=0.5)

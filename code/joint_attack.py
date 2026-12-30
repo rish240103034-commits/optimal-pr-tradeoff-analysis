@@ -137,8 +137,14 @@ def main():
         print(s, flush=True)
         lines.append(s)
 
-    say("=== JOINT COORDINATE-ASCENT vs GREEDY THRESHOLD-SWEEP ATTACK (n=20, k=5, 60 TRIALS, 80 ROC PTS) ===")
-    trials = 60
+    say("=== JOINT COORDINATE-ASCENT vs GREEDY THRESHOLD-SWEEP ATTACK (n=20, k=5, 200 TRIALS, 80 ROC PTS) ===")
+    trials = 200
+    def wilson95(k, n, z=1.959964):
+        p = k / n
+        den = 1.0 + z*z / n
+        ctr = (p + z*z / (2*n)) / den
+        hw = z * np.sqrt((p*(1-p) + z*z/(4*n)) / n) / den
+        return max(0.0, ctr - hw), min(1.0, ctr + hw)
     for rn, rfn in rules.items():
         g_wins, j_wins = 0, 0
         for _ in range(trials):
@@ -155,8 +161,15 @@ def main():
             jw = True if gw else joint_coord_attack(P, Cands, rfn, w_idx, me, k=5, rounds=2)
             g_wins += int(gw)
             j_wins += int(jw)
-        out[rn] = {"greedy": g_wins / trials, "joint_ca": j_wins / trials}
-        say(f"   {rn:10s} | greedy={g_wins/trials:.3f} | joint_coord_ascent={j_wins/trials:.3f} (+{(j_wins-g_wins)/trials:.3f})")
+        g_lo, g_hi = wilson95(g_wins, trials)
+        j_lo, j_hi = wilson95(j_wins, trials)
+        out[rn] = {
+            "trials": trials, "greedy": g_wins / trials, "greedy_ci95": [g_lo, g_hi],
+            "joint_ca": j_wins / trials, "joint_ci95": [j_lo, j_hi],
+            "extra_wins": j_wins - g_wins,
+        }
+        say(f"   {rn:10s} | greedy={g_wins/trials:.3f} [{g_lo:.3f},{g_hi:.3f}] | "
+            f"joint={j_wins/trials:.3f} [{j_lo:.3f},{j_hi:.3f}] | extra_wins=+{j_wins-g_wins}/{trials}")
 
     with open(os.path.join(RES_DIR, "joint_attack_summary.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
@@ -172,15 +185,19 @@ def main():
     x = np.arange(len(rnames)); w = 0.36
     gv = [out[r]["greedy"] * 100 for r in rnames]
     jv = [out[r]["joint_ca"] * 100 for r in rnames]
-    ax.bar(x - w/2, gv, w, label="Greedy sequential ($k=5$)", color="#4c72b0", edgecolor="k", lw=0.5)
-    ax.bar(x + w/2, jv, w, label="Joint coord. ascent ($k=5$)", color="#d62728", edgecolor="k", lw=0.5)
+    gerr = [[gv[i] - out[rnames[i]]["greedy_ci95"][0]*100 for i in range(len(rnames))],
+            [out[rnames[i]]["greedy_ci95"][1]*100 - gv[i] for i in range(len(rnames))]]
+    jerr = [[jv[i] - out[rnames[i]]["joint_ci95"][0]*100 for i in range(len(rnames))],
+            [out[rnames[i]]["joint_ci95"][1]*100 - jv[i] for i in range(len(rnames))]]
+    ax.bar(x - w/2, gv, w, yerr=gerr, capsize=3, label="Greedy sequential ($k=5$, 95% CI)", color="#4c72b0", edgecolor="k", lw=0.5)
+    ax.bar(x + w/2, jv, w, yerr=jerr, capsize=3, label="Joint coord. ascent ($k=5$, 95% CI)", color="#d62728", edgecolor="k", lw=0.5)
     for i in range(len(rnames)):
-        ax.text(x[i] - w/2, gv[i] + 1.2, f"{gv[i]:.0f}%", ha="center", va="bottom", fontsize=7.8)
-        ax.text(x[i] + w/2, jv[i] + 1.2, f"{jv[i]:.0f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+        ax.text(x[i] - w/2, out[rnames[i]]["greedy_ci95"][1]*100 + 1.5, f"{gv[i]:.0f}%", ha="center", va="bottom", fontsize=7.6)
+        ax.text(x[i] + w/2, out[rnames[i]]["joint_ci95"][1]*100 + 1.5, f"{jv[i]:.0f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
     ax.set_xticks(x); ax.set_xticklabels(rnames, fontsize=9)
-    ax.set_ylim(0, 88)
+    ax.set_ylim(0, 95)
     ax.set_ylabel("Runner-up overtake rate (%)")
-    ax.set_title("Greedy vs. Joint Multi-Dummy Optimization Attack (Threshold Sweeps)")
+    ax.set_title("Greedy vs. Joint Multi-Dummy Attack (200 Trials, 95% Wilson CI)")
     ax.legend(fontsize=8.5, loc="upper right")
     plt.tight_layout()
     plt.savefig(os.path.join(RES_DIR, "fig_joint_attack.png"), dpi=180, bbox_inches="tight")

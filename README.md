@@ -60,7 +60,7 @@ optimal-pr-tradeoff-analysis/
 ├── paper/
 │   ├── MANIT_Bhopal_Research_Paper.pdf  # Compiled 13-page IEEE manuscript (MANIT Bhopal)
 │   ├── paper_full.html           # Full 13-page HTML/KaTeX source
-│   ├── main.tex                  # Condensed IEEE conference LaTeX manuscript
+│   ├── main.tex                  # Synced IEEE conference LaTeX manuscript (matches current results)
 │   └── references.bib            # Verified BibTeX references
 ├── docs/
 │   └── paper_strengthening.md    # Formal propositions, proof sketches, tables, & next steps
@@ -117,14 +117,14 @@ See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal 
 
 | Task (Classes) | $\pi_+$ | $n$ | $p$ | `plain` $\beta^*$ | $F_1$ $\Omega$ | `shrink0.6` $\Omega$ | Paired / Indep. CI | $k_{\text{bd}}$ (%) | $k_{\text{flip}}$ (%) | Real-Logit Attack |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`cat`** ({3}, hard) | 0.10 | 54 | 0.77 | 0.953 | 0.982 | **0.992** | **1.47×** (36*) | 18 (25.0%) | 6 (10.0%) | — |
+| **`cat`** ({3}, hard) | 0.10 | 54 | 0.77 | 0.953 | 0.982 | **0.991** | **1.47×** (36*) | 18 (25.0%) | 6 (10.0%) | — |
 | **`auto`** ({1}, easy) | 0.10 | 18 | 0.71 | **1.424** | 0.815 | **0.898** | **1.18×** | 6 (25.0%) | 2 (10.0%) | none |
 | **`airsea`** ({0,8}) | 0.20 | 18 | 0.74 | **1.719** | 0.739 | **0.845** | 0.95× | 6 (25.0%) | 3 (14.3%) | none |
-| **`animals`** ({2–7}) | 0.60 | 18 | 0.83 | **0.470** | 0.665 | **0.831** | 0.92× | 7 (28.0%) | **1 (5.3%)** | **#3 beats #1!** |
+| **`animals`** ({2–7}) | 0.60 | 18 | 0.83 | **0.470** | 0.665 | **0.831** | 0.92× | 7 (28.0%) | **1 (5.3%)** | **#3 beats #1 (1/3 tasks)** |
 
 ![Greedy vs. Joint Coordinate-Ascent Optimization Attack](results/fig_joint_attack.png)
 
-- **Joint coordinate ascent (`joint_attack.py`)** raises `entry`'s threshold-sweep overtake rate from `45% → 50%` and `shrink0.6`'s from `20% → 22%`, while `pareto` stays worst at **`70%`**.
+- **Joint coordinate ascent (`joint_attack.py`, 200 trials, 95% Wilson CIs):** Joint optimization adds only `+1` to `+5` wins out of 200 over greedy (`plain`: `46.0% [39.2%, 52.9%]`, `entry`: `39.5% [33.0%, 46.4%]`, `shrink0.5`: `30.0% [24.1%, 36.7%]`). With non-overlapping 95% CIs, `pareto` (**`66.0% [59.2%, 72.2%]`**) is significantly *worse* than `plain`, and `shrink0.6` (**`27.5% [21.8%, 34.1%]`**) is significantly *better* than both.
 
 ---
 

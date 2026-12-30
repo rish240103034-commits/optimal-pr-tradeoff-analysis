@@ -744,7 +744,7 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
       </tr>
     </thead>
     <tbody>
-      <tr><td><code>cat</code> ({3}, hard)</td><td>0.10</td><td>54</td><td>0.77</td><td>0.953</td><td>0.982</td><td><strong>0.992</strong></td><td>[0.898, 1.022]</td><td>[0.844, 1.026] (<strong>1.47×</strong>*)</td><td>18 (25.0%)</td><td>6 (10.0%)</td><td>—</td></tr>
+      <tr><td><code>cat</code> ({3}, hard)</td><td>0.10</td><td>54</td><td>0.77</td><td>0.953</td><td>0.982</td><td><strong>0.991</strong></td><td>[0.898, 1.022]</td><td>[0.844, 1.026] (<strong>1.47×</strong>*)</td><td>18 (25.0%)</td><td>6 (10.0%)</td><td>—</td></tr>
       <tr><td><code>auto</code> ({1}, easy)</td><td>0.10</td><td>18</td><td>0.71</td><td><strong>1.424</strong></td><td>0.815</td><td><strong>0.898</strong></td><td>[1.333, 1.532]</td><td>[1.304, 1.539] (<strong>1.18×</strong>)</td><td>6 (25.0%)</td><td>2 (10.0%)</td><td>none</td></tr>
       <tr><td><code>airsea</code> ({0,8})</td><td>0.20</td><td>18</td><td>0.74</td><td><strong>1.719</strong></td><td>0.739</td><td><strong>0.845</strong></td><td>[1.605, 1.940]</td><td>[1.615, 1.934] (0.95×)</td><td>6 (25.0%)</td><td>3 (14.3%)</td><td>none</td></tr>
       <tr><td><code>animals</code> ({2–7})</td><td>0.60</td><td>18</td><td>0.83</td><td><strong>0.470</strong></td><td>0.665</td><td><strong>0.831</strong></td><td>[0.461, 0.544]</td><td>[0.456, 0.533] (0.92×)</td><td>7 (28.0%)</td><td><strong>1 (5.3%)</strong></td><td><strong>#3 beats #1!</strong></td></tr>
@@ -752,11 +752,11 @@ Output: Exact minimum k_flip, winning challenger r, and verified flag</pre>
   </table>
 </div>
 
-<p>Table XI surfaces three striking empirical facts: (1) Even at the <em>exact same</em> prevalence ($\pi_+ = 0.10$), task difficulty alone shifts $\beta^*$ from $0.953$ (<code>cat</code>) to $1.424$ (<code>auto</code>). (2) <code>shrink0.6</code> strictly beats fixed $F_1$ on <em>all four</em> real vision tasks while guaranteeing boundedness under arbitrary sybil flooding. (3) On <strong><code>animals</code>, a 100% real-logit multi-threshold attack succeeds:</strong> challenger <strong>#3</strong> submits 10 honest probability thresholds of its own real CNN, shifts $\beta^*$ from $0.470$ to $0.439$, and <strong>overtakes the #1 winner</strong>—no fake data, no corrupted outputs, no synthetic curves.</p>
+<p>Table XI surfaces three striking empirical facts: (1) Even at the <em>exact same</em> prevalence ($\pi_+ = 0.10$), task difficulty alone shifts $\beta^*$ from $0.953$ (<code>cat</code>) to $1.424$ (<code>auto</code>). (2) <code>shrink0.6</code> strictly beats fixed $F_1$ on <em>all four</em> real vision tasks while guaranteeing boundedness under arbitrary sybil flooding. (3) In our <strong>real-logit multi-threshold attack</strong>, flipping #1 succeeded on <strong>1 of 3 newly evaluated tasks</strong> (<code>animals</code>, where $k_{\mathrm{flip}}$ was already 1 and challenger <strong>#3</strong> submitted 10 honest probability thresholds of its own real CNN, shifting $\beta^*$ from $0.470$ to $0.439$ to beat #1), whereas <code>auto</code> and <code>airsea</code> resisted all single-model 10-threshold sweeps.</p>
 
 <div class="figure-col">
   <img src="../results/fig_joint_attack.png" alt="Greedy vs Joint Coordinate-Ascent Optimization Attack">
-  <div class="caption"><strong>Fig. 9.</strong> Non-greedy joint multi-dummy coordinate-ascent optimization vs. sequential greedy ($n=20, k=5$, 60 trials, 80-point ROC curves). Joint optimization raises <code>entry</code>’s overtake rate from $45\%$ to <strong>$50\%$</strong> and <code>shrink0.6</code>’s from $20\%$ to <strong>$22\%$</strong>—still less than half of <code>plain</code> ($42\%$) and under one-third of <code>pareto</code> (<strong>$70\%$</strong>).</div>
+  <div class="caption"><strong>Fig. 9.</strong> Non-greedy joint multi-dummy coordinate-ascent optimization vs. sequential greedy ($n=20, k=5$, <strong>200 trials</strong>, 80-point ROC curves, <strong>95% Wilson CIs</strong>). Joint optimization adds only $+1$ to $+5$ wins out of 200 ($0.5\%$–$2.5\%$), confirming greedy is already near-tight. Crucially, <code>pareto</code> (<strong>66.0%</strong> [59.2%, 72.2%]) is significantly worse than <code>plain</code> (46.0% [39.2%, 52.9%]), while <code>shrink0.6</code> (<strong>27.5%</strong> [21.8%, 34.1%]) is significantly lower than both (non-overlapping 95% CIs).</div>
 </div>
 
 <h2>VII. Practical Benchmark Governance Protocol</h2>

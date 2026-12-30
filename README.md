@@ -20,6 +20,7 @@ optimal-pr-tradeoff-analysis/
 │   ├── tradeoff_experiments.py   # MTEB: structure (isometry), breakdown, and attack
 │   ├── experiments.py            # CADA-RRE reproduction + E1–E4 synthetic experiments
 │   ├── unified_eval.py           # Unified 6-rule benchmark & hero trilemma figure
+│   ├── adaptive_attack.py        # Exact winner-flip cost, deterministic sweeps, & shrink phase transition
 │   ├── train_cnn_grid.py         # CIFAR-10 one-vs-rest CNN grid (--save_preds for paired bootstrap)
 │   ├── analyze_cnn.py            # CNN leaderboard analysis + paired test-image bootstrap
 │   ├── extract_mteb.py           # Rebuild MTEB CSV from embeddings-benchmark/results (CC0)
@@ -28,6 +29,9 @@ optimal-pr-tradeoff-analysis/
 │   └── mteb_pair_precision_recall.csv   # 823 models across 3 MTEB text-pair tasks (CC0)
 ├── results/
 │   ├── hero_trilemma.png         # 3-panel Optimality–Stability–Robustness figure
+│   ├── winner_flip_and_shrink.png# Exact winner-flip cost & shrink(lambda) phase transition
+│   ├── winner_flip_table.csv     # Exact k_flip vs k_bd across real leaderboards
+│   ├── winner_flip_summary.txt   # Full output of adaptive_attack.py
 │   ├── unified_table.csv         # Cross-leaderboard rule comparison table
 │   ├── unified_summary.txt       # Full output of unified_eval.py
 │   ├── cada_experiments.txt      # CADA-RRE (E1) + synthetic (E2–E4) outputs
@@ -66,7 +70,13 @@ optimal-pr-tradeoff-analysis/
 | `frozen-half` (fixed ref. pool) | 0.946 | **0.0%** | **0.0%** | **0.0%** |
 | `F1` (fixed $\beta=1$) | 0.948 | **0.0%** | **0.0%** | **0.0%** |
 
-See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal propositions (isometry, single-entry reversal bound, exact breakdown point), proof sketches, and extended analysis.
+### Exact Winner-Flip Cost & Shrinkage Phase Transition
+
+![Exact Winner-Flip Cost and Shrinkage Boundedness](results/winner_flip_and_shrink.png)
+
+Flipping **only the #1 winner** takes far fewer sybil entries than full breakdown: **1 dummy (5.3%)** lets #3 win CNN-CIFAR10, **2 dummies (11.8%)** let #7 jump to #1 on CADA-RRE, and **3 dummies (1.1%)** flip the winner of the 282-model MTEB Sprint leaderboard. Furthermore, `rule_shrink(λ)` exhibits a sharp phase transition at $\lambda = 1/2$: under $5\times$ flooding, $\lambda \in \{0.3, 0.4\}$ explode to $\beta^* > 3 \times 10^{10}$, while $\lambda = 0.6$ stays capped at `2.50` (theoretical cap `2.52`) and $\lambda = 0.7$ at `1.80` (theoretical cap `1.81`).
+
+See [`docs/paper_strengthening.md`](docs/paper_strengthening.md) for the formal propositions (isometry, single-entry reversal bound, exact breakdown point, shrinkage phase transition), proof sketches, and extended analysis.
 
 ---
 
@@ -90,7 +100,10 @@ python code/tradeoff_experiments.py data/mteb_pair_precision_recall.csv attack
 # 5. Reproduce the unified benchmark, summary tables, and hero figure
 python code/unified_eval.py
 
-# 6. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
+# 6. Reproduce exact winner-flip costs, deterministic sweeps, & shrink(lambda) phase transition
+python code/adaptive_attack.py
+
+# 7. (Optional, GPU recommended) Train the CIFAR-10 CNN grid with paired test predictions
 pip install torch
 python code/train_cnn_grid.py --epochs 10 --max_configs 54 --save_preds results/preds.npz
 python code/analyze_cnn.py results/cnn_runs.csv results/preds.npz

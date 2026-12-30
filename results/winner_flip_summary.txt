@@ -1,0 +1,20 @@
+=== 1. EXACT WINNER-FLIP COST (k_flip) vs FULL BREAKDOWN (k_bd) ===
+CADA-RRE             | n= 15 m=   43 | k_bd= 3 (16.7%) | k_flip= 2 (11.8%) by #7 via low  (theta=0.302, beta*=0.426) | verified=True
+CNN-CIFAR10 (ep10)   | n= 18 m=  122 | k_bd= 6 (25.0%) | k_flip= 1 (5.3%) by #3 via low  (theta=0.769, beta*=1.018) | verified=True
+MTEB Sprint          | n=282 m= 7935 | k_bd=27 (8.7%) | k_flip= 3 (1.1%) by #2 via high (theta=0.924, beta*=0.851) | verified=True
+MTEB SemEval15       | n=262 m= 7173 | k_bd=27 (9.3%) | k_flip=17 (6.1%) by #2 via high (theta=2.631, beta*=1.351) | verified=True
+MTEB URLCorpus       | n=279 m=12147 | k_bd=41 (12.8%) | winner dominates top-10 (no flip)
+
+=== 2. THEOREM 4 VERIFICATION: shrink(lambda) UNDER EXTREME DUMMY FLOODING (prior beta in [0.25, 4.0]) ===
+   lam=0.3 | k/n=[0.1, 0.5, 1.0, 2.0, 5.0] -> beta*=[1.83, 19663730387.23, 22863810247.26, 27545761604.22, 53464921454.82] | UNBOUNDED as k->inf!
+   lam=0.4 | k/n=[0.1, 0.5, 1.0, 2.0, 5.0] -> beta*=[1.61, 11071309840.67, 19186802763.65, 22859888427.19, 31949329999.64] | UNBOUNDED as k->inf!
+   lam=0.5 | k/n=[0.1, 0.5, 1.0, 2.0, 5.0] -> beta*=[1.45, 2.81, 3.4, 3.75, 3.94] | finite-k cap beta < 4.00 (boundary at k->inf)
+   lam=0.6 | k/n=[0.1, 0.5, 1.0, 2.0, 5.0] -> beta*=[1.32, 2.03, 2.28, 2.42, 2.5] | asymptotic cap beta <= 2.52
+   lam=0.7 | k/n=[0.1, 0.5, 1.0, 2.0, 5.0] -> beta*=[1.22, 1.59, 1.71, 1.77, 1.8] | asymptotic cap beta <= 1.81
+
+=== 3. DETERMINISTIC OPTIMAL-DIRECTION THRESHOLD-SWEEP ATTACK (n=20, k<=5, 100 TRIALS) ===
+   plain      | deterministic threshold-sweep overtake rate = 0.440
+   pareto     | deterministic threshold-sweep overtake rate = 0.630
+   entry      | deterministic threshold-sweep overtake rate = 0.480
+   shrink0.5  | deterministic threshold-sweep overtake rate = 0.360
+   shrink0.6  | deterministic threshold-sweep overtake rate = 0.280
